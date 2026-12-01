@@ -9,7 +9,8 @@ export async function POST(request) {
 
         const params = JSON.stringify({
             email,
-            amount: amount * 100, // Paystack expects amount in kobo (lowest currency unit)
+            amount: Math.round(amount * 100), // Paystack expects amount in pesewas (lowest currency unit for GHS)
+            currency: 'GHS',
             metadata,
             callback_url: `${request.headers.get('origin')}/checkout/success`
         });

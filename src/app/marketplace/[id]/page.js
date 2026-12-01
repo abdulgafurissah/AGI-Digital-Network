@@ -142,7 +142,7 @@ export default function ProductPage({ params }) {
                             <div className="p-6 rounded-2xl bg-white border border-[var(--border-light)] mb-10 inline-flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
                                 <div>
                                     <div className="text-sm text-[var(--text-muted)] mb-1">Studio Price</div>
-                                    <div className="text-4xl font-bold text-[var(--ink)]">${product.price}</div>
+                                    <div className="text-4xl font-bold text-[var(--ink)]">GH₵{product.price}</div>
                                 </div>
                                 <div className="h-12 w-[1px] bg-[var(--border-light)] hidden md:block"></div>
                                 <div className="flex flex-col gap-2">

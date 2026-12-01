@@ -124,7 +124,7 @@ const Cart = () => {
                                             </div>
                                             <div className="flex-1">
                                                 <h3 className="font-semibold mb-1">{item.name}</h3>
-                                                <div className="text-[var(--accent-blue)] font-bold mb-3">${item.price}</div>
+                                                <div className="text-[var(--accent-blue)] font-bold mb-3">GH₵{item.price}</div>
                                                 <div className="flex items-center gap-3">
                                                     <div className="flex items-center gap-2 bg-[var(--bg-primary)] rounded-lg p-1 border border-[var(--border-light)]">
                                                         <button
@@ -159,7 +159,7 @@ const Cart = () => {
                                 <div className="p-6 border-t border-[var(--border-light)] bg-[var(--bg-primary)]">
                                     <div className="flex justify-between items-center mb-6">
                                         <span className="text-[var(--text-muted)]">Subtotal</span>
-                                        <span className="text-2xl font-bold">${cartTotal}</span>
+                                        <span className="text-2xl font-bold">GH₵{cartTotal}</span>
                                     </div>
 
                                     <div className="space-y-4">

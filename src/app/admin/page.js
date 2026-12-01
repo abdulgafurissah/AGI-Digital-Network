@@ -198,7 +198,7 @@ export default function AdminPage() {
                                             {product.category}
                                         </span>
                                     </td>
-                                    <td className="p-5 font-bold text-[var(--ink)]">${product.price}</td>
+                                    <td className="p-5 font-bold text-[var(--ink)]">GH₵{product.price}</td>
                                     <td className="p-5 text-right">
                                         <div className="flex items-center justify-end gap-2">
                                             <button
@@ -329,13 +329,12 @@ export default function AdminPage() {
 
                                         <div>
                                             <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                                Price ($)
+                                                Price (GH₵)
                                             </label>
                                             <div className="relative">
-                                                <DollarSign
-                                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
-                                                    size={16}
-                                                />
+                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--text-muted)]">
+                                                    GH₵
+                                                </span>
                                                 <input
                                                     type="number"
                                                     min="0"
@@ -347,7 +346,7 @@ export default function AdminPage() {
                                                             price: parseFloat(e.target.value) || 0,
                                                         })
                                                     }
-                                                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 pl-9 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
+                                                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 pl-11 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
                                                     required
                                                 />
                                             </div>

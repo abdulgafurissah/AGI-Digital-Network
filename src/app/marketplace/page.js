@@ -160,7 +160,7 @@ export default function Marketplace() {
                                         </div>
 
                                         <div className="card-footer">
-                                            <div className="price">${product.price}</div>
+                                            <div className="price">GH₵{product.price}</div>
                                             <Link href={`/marketplace/${product.id}`} className="buy-btn">
                                                 View Piece
                                                 <ArrowRight size={15} />
