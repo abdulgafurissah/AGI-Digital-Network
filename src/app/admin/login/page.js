@@ -2,16 +2,19 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock } from 'lucide-react';
+import Link from 'next/link';
+import { Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 
 export default function AdminLogin() {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const router = useRouter();
 
     const handleLogin = async (e) => {
         e.preventDefault();
         setError('');
+        setLoading(true);
         try {
             const res = await fetch('/api/auth/login', {
                 method: 'POST',
@@ -24,44 +27,57 @@ export default function AdminLogin() {
             if (res.ok) {
                 router.push('/admin');
             } else {
-                setError(data.message || 'Login failed');
+                setError(data.message || 'Invalid password. Please try again.');
             }
         } catch {
-            setError('An error occurred');
+            setError('Connection error. Please try again.');
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[var(--bg-secondary)] p-4">
-            <div className="bg-white border border-[var(--border-light)] p-8 rounded-3xl w-full max-w-md shadow-sm">
-                <div className="text-center mb-8">
-                    <div className="w-14 h-14 bg-[var(--blue-soft)] rounded-2xl flex items-center justify-center mx-auto mb-4 text-[var(--blue)]">
+        <div className="admin-login-page">
+            <div className="admin-login-card">
+                <div className="admin-login-header">
+                    <div className="admin-login-icon">
                         <Lock size={24} />
                     </div>
-                    <h1 className="text-2xl font-bold text-[var(--ink)]">MERCHÉ Admin Access</h1>
-                    <p className="text-sm text-[var(--text-muted)] mt-2">
-                        Enter your studio password to upload art and manage merch.
-                    </p>
+                    <h1>MERCHÉ Studio Access</h1>
+                    <p>Sign in to upload artwork, DTF tees, and web solutions.</p>
                 </div>
 
-                <form onSubmit={handleLogin} className="space-y-4">
+                <form onSubmit={handleLogin} className="admin-login-form">
                     <div>
+                        <label className="admin-label" htmlFor="admin-password">
+                            Studio Password
+                        </label>
                         <input
+                            id="admin-password"
                             type="password"
-                            placeholder="Enter Admin Password"
+                            placeholder="Enter studio password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl px-4 py-3 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-colors"
+                            className="admin-input"
                             required
                         />
                     </div>
 
-                    {error && <p className="text-red-600 text-sm text-center">{error}</p>}
+                    {error && <p className="admin-error">{error}</p>}
 
-                    <button type="submit" className="w-full btn-primary py-3">
-                        Login to Studio
+                    <button type="submit" className="btn-primary btn-go w-full" disabled={loading}>
+                        {loading ? 'Signing in...' : 'Login to Studio'}
+                        <span className="go-arrow" aria-hidden="true">
+                            <ArrowRight size={15} />
+                        </span>
                     </button>
                 </form>
+
+                <div style={{ marginTop: '24px', textAlign: 'center' }}>
+                    <Link href="/marketplace" className="admin-back-link">
+                        <ArrowLeft size={14} /> Back to MERCHÉ Storefront
+                    </Link>
+                </div>
             </div>
         </div>
     );

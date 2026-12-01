@@ -6,7 +6,6 @@ import {
     Edit,
     Trash2,
     Package,
-    DollarSign,
     Save,
     X,
     Upload,
@@ -16,6 +15,7 @@ import {
     Palette,
     PenTool,
     Layers,
+    Globe,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -28,10 +28,11 @@ const CATEGORIES = [
 
 const ICON_OPTIONS = [
     { name: 'Shirt', label: 'DTF Tee', Icon: Shirt },
+    { name: 'Package', label: 'Merch Capsule', Icon: Package },
+    { name: 'Globe', label: 'Web Solution', Icon: Globe },
     { name: 'Palette', label: 'Brand Kit', Icon: Palette },
     { name: 'PenTool', label: 'Graphic Design', Icon: PenTool },
-    { name: 'Layers', label: 'Print / Art', Icon: Layers },
-    { name: 'Package', label: 'Merch Capsule', Icon: Package },
+    { name: 'Layers', label: 'Print / Lookbook', Icon: Layers },
 ];
 
 export default function AdminPage() {
@@ -111,7 +112,7 @@ export default function AdminPage() {
             tagline: product.tagline || '',
             price: product.price ?? 38,
             description: product.description || '',
-            category: product.category || 'DTF Apparel',
+            category: product.category || 'DTF T-Shirts',
             color: product.color || '#2563EB',
             iconName: product.iconName || 'Shirt',
             image: product.image || null,
@@ -121,96 +122,88 @@ export default function AdminPage() {
 
     return (
         <div>
-            {/* Summary Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-                <div className="bg-white border border-[var(--border-light)] p-6 rounded-2xl">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                        Published Pieces
-                    </div>
-                    <div className="text-3xl font-bold text-[var(--ink)]">{products.length}</div>
+            {/* Stats Strip */}
+            <div className="admin-stats-grid">
+                <div className="admin-stat-card">
+                    <div className="admin-stat-label">Published Pieces</div>
+                    <div className="admin-stat-value">{products.length}</div>
                 </div>
-                <div className="bg-white border border-[var(--border-light)] p-6 rounded-2xl">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                        With Custom Artwork
-                    </div>
-                    <div className="text-3xl font-bold text-[var(--blue)]">
+                <div className="admin-stat-card">
+                    <div className="admin-stat-label">With Studio Artwork</div>
+                    <div className="admin-stat-value accent">
                         {products.filter((p) => p.image).length}
                     </div>
                 </div>
-                <div className="bg-white border border-[var(--border-light)] p-6 rounded-2xl">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] mb-2">
-                        Storefront
-                    </div>
-                    <div className="text-lg font-bold text-[var(--ink)]">MERCHÉ Live</div>
+                <div className="admin-stat-card">
+                    <div className="admin-stat-label">Storefront Status</div>
+                    <div className="admin-stat-value">MERCHÉ Live</div>
                 </div>
             </div>
 
             {/* Catalog Table */}
-            <div className="bg-white border border-[var(--border-light)] rounded-2xl overflow-hidden shadow-sm">
-                <div className="p-6 border-b border-[var(--border-light)] flex flex-wrap justify-between items-center gap-4">
+            <div className="admin-card">
+                <div className="admin-card-header">
                     <div>
-                        <h2 className="text-xl font-bold text-[var(--ink)]">MERCHÉ Catalog</h2>
-                        <p className="text-sm text-[var(--text-muted)]">
-                            Upload artwork, DTF tees, print pieces, and brand designs.
-                        </p>
+                        <h2>MERCHÉ Catalog</h2>
+                        <p>Manage DTF t-shirts, brand merch, web solutions, and design pieces.</p>
                     </div>
-                    <button onClick={() => openEdit()} className="btn-primary text-sm">
+                    <button type="button" onClick={() => openEdit()} className="btn-primary">
                         <Plus size={18} /> Upload Art / Merch
                     </button>
                 </div>
 
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse">
+                <div className="admin-table-wrap">
+                    <table className="admin-table">
                         <thead>
-                            <tr className="bg-[var(--bg-secondary)] text-xs uppercase tracking-wider text-[var(--text-muted)]">
-                                <th className="p-5 font-semibold">Piece</th>
-                                <th className="p-5 font-semibold">Category</th>
-                                <th className="p-5 font-semibold">Price</th>
-                                <th className="p-5 font-semibold text-right">Actions</th>
+                            <tr>
+                                <th>Piece</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th style={{ textAlign: 'right' }}>Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--border-light)]">
+                        <tbody>
                             {products.map((product) => (
-                                <tr key={product.id} className="hover:bg-[var(--bg-secondary)]/60 transition-colors">
-                                    <td className="p-5">
-                                        <div className="flex items-center gap-3">
+                                <tr key={product.id}>
+                                    <td>
+                                        <div className="admin-piece-cell">
                                             {product.image ? (
                                                 <img
                                                     src={product.image}
                                                     alt={product.name}
-                                                    className="w-12 h-12 rounded-xl object-cover border border-[var(--border-light)] shrink-0"
+                                                    className="admin-thumb"
                                                 />
                                             ) : (
-                                                <div className="w-12 h-12 rounded-xl bg-[var(--blue-soft)] text-[var(--blue)] flex items-center justify-center shrink-0">
+                                                <div className="admin-thumb-fallback">
                                                     <Package size={20} />
                                                 </div>
                                             )}
                                             <div>
-                                                <div className="font-semibold text-[var(--ink)]">{product.name}</div>
-                                                <div className="text-xs text-[var(--text-muted)] line-clamp-1">
+                                                <div className="admin-piece-name">{product.name}</div>
+                                                <div className="admin-piece-sub">
                                                     {product.tagline || 'MERCHÉ Studio Edition'}
                                                 </div>
                                             </div>
                                         </div>
                                     </td>
-                                    <td className="p-5">
-                                        <span className="px-3 py-1 rounded-full bg-[var(--bg-secondary)] text-xs font-medium border border-[var(--border-light)] text-[var(--ink)]">
-                                            {product.category}
-                                        </span>
+                                    <td>
+                                        <span className="admin-cat-pill">{product.category}</span>
                                     </td>
-                                    <td className="p-5 font-bold text-[var(--ink)]">GH₵{product.price}</td>
-                                    <td className="p-5 text-right">
-                                        <div className="flex items-center justify-end gap-2">
+                                    <td className="admin-price">GH₵{product.price}</td>
+                                    <td>
+                                        <div className="admin-actions">
                                             <button
+                                                type="button"
                                                 onClick={() => openEdit(product)}
-                                                className="p-2 text-[var(--text-muted)] hover:text-[var(--blue)] hover:bg-[var(--blue-soft)] rounded-lg transition-all"
+                                                className="admin-icon-btn"
                                                 title="Edit"
                                             >
                                                 <Edit size={16} />
                                             </button>
                                             <button
+                                                type="button"
                                                 onClick={() => handleDelete(product.id)}
-                                                className="p-2 text-[var(--text-muted)] hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                                                className="admin-icon-btn danger"
                                                 title="Delete"
                                             >
                                                 <Trash2 size={16} />
@@ -227,63 +220,54 @@ export default function AdminPage() {
             {/* Add / Edit Modal */}
             <AnimatePresence>
                 {isEditing && currentProduct && (
-                    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[2000] flex items-center justify-center p-4">
+                    <div className="admin-modal-backdrop">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.96, y: 16 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.96, y: 16 }}
-                            className="bg-white border border-[var(--border-light)] rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+                            className="admin-modal"
                         >
-                            <div className="p-6 border-b border-[var(--border-light)] flex justify-between items-center">
+                            <div className="admin-modal-header">
                                 <div>
-                                    <h2 className="text-xl font-bold text-[var(--ink)]">
-                                        {currentProduct.id ? 'Edit MERCHÉ Piece' : 'Upload New Art or Merch'}
-                                    </h2>
-                                    <p className="text-sm text-[var(--text-muted)]">
-                                        Upload your design image and set pricing details.
-                                    </p>
+                                    <h2>{currentProduct.id ? 'Edit MERCHÉ Piece' : 'Upload New Art or Merch'}</h2>
+                                    <p>Upload your design image and set Ghana Cedi pricing.</p>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setIsEditing(false)}
-                                    className="p-2 hover:bg-[var(--bg-secondary)] rounded-full transition-colors text-[var(--ink)]"
+                                    className="admin-icon-btn"
+                                    aria-label="Close modal"
                                 >
-                                    <X size={20} />
+                                    <X size={18} />
                                 </button>
                             </div>
 
-                            <div className="overflow-y-auto p-6 md:p-8">
-                                <form id="productForm" onSubmit={handleSave} className="space-y-6">
+                            <div className="admin-modal-body">
+                                <form id="productForm" onSubmit={handleSave} className="admin-form">
                                     {/* Artwork Upload */}
                                     <div>
-                                        <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                            Artwork / Merch Photo
-                                        </label>
-                                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl border border-dashed border-[var(--border-light)] bg-[var(--bg-secondary)]">
+                                        <label className="admin-label">Artwork / Merch Photo</label>
+                                        <div className="admin-upload-box">
                                             {currentProduct.image ? (
-                                                <div className="relative">
-                                                    <img
-                                                        src={currentProduct.image}
-                                                        alt="Preview"
-                                                        className="w-24 h-24 rounded-xl object-cover border border-[var(--border-light)] bg-white"
-                                                    />
+                                                <div className="admin-upload-preview">
+                                                    <img src={currentProduct.image} alt="Preview" />
                                                     <button
                                                         type="button"
                                                         onClick={() => setCurrentProduct({ ...currentProduct, image: null })}
-                                                        className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[var(--ink)] text-white flex items-center justify-center text-xs"
+                                                        className="admin-upload-remove"
                                                         title="Remove image"
                                                     >
                                                         <X size={12} />
                                                     </button>
                                                 </div>
                                             ) : (
-                                                <div className="w-24 h-24 rounded-xl bg-white border border-[var(--border-light)] flex items-center justify-center text-[var(--text-muted)] shrink-0">
+                                                <div className="admin-upload-placeholder">
                                                     <ImageIcon size={28} />
                                                 </div>
                                             )}
 
-                                            <div className="flex-1">
-                                                <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--ink)] text-white text-sm font-medium cursor-pointer hover:bg-[var(--blue)] transition-colors">
+                                            <div>
+                                                <label className="admin-upload-btn">
                                                     {uploading ? (
                                                         <>
                                                             <Loader2 size={16} className="spin" /> Uploading...
@@ -300,68 +284,51 @@ export default function AdminPage() {
                                                         className="hidden"
                                                     />
                                                 </label>
-                                                <p className="text-xs text-[var(--text-muted)] mt-2">
+                                                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px' }}>
                                                     PNG, JPG, WEBP, or SVG up to 10MB.
                                                 </p>
-                                                {uploadError && (
-                                                    <p className="text-xs text-red-600 mt-1">{uploadError}</p>
-                                                )}
+                                                {uploadError && <p className="admin-error" style={{ textAlign: 'left', marginTop: '4px' }}>{uploadError}</p>}
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                        <div className="sm:col-span-2">
-                                            <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                                Title
-                                            </label>
+                                    <div className="admin-form-grid">
+                                        <div className="admin-form-full">
+                                            <label className="admin-label">Title</label>
                                             <input
                                                 type="text"
                                                 value={currentProduct.name}
-                                                onChange={(e) =>
-                                                    setCurrentProduct({ ...currentProduct, name: e.target.value })
-                                                }
-                                                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
+                                                onChange={(e) => setCurrentProduct({ ...currentProduct, name: e.target.value })}
+                                                className="admin-input"
                                                 placeholder="e.g. Cobalt Heavyweight DTF Tee"
                                                 required
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                                Price (GH₵)
-                                            </label>
-                                            <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[var(--text-muted)]">
-                                                    GH₵
-                                                </span>
-                                                <input
-                                                    type="number"
-                                                    min="0"
-                                                    step="0.01"
-                                                    value={currentProduct.price}
-                                                    onChange={(e) =>
-                                                        setCurrentProduct({
-                                                            ...currentProduct,
-                                                            price: parseFloat(e.target.value) || 0,
-                                                        })
-                                                    }
-                                                    className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 pl-11 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
-                                                    required
-                                                />
-                                            </div>
+                                            <label className="admin-label">Price (GH₵)</label>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                value={currentProduct.price}
+                                                onChange={(e) =>
+                                                    setCurrentProduct({
+                                                        ...currentProduct,
+                                                        price: parseFloat(e.target.value) || 0,
+                                                    })
+                                                }
+                                                className="admin-input"
+                                                required
+                                            />
                                         </div>
 
                                         <div>
-                                            <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                                Category
-                                            </label>
+                                            <label className="admin-label">Category</label>
                                             <select
                                                 value={currentProduct.category}
-                                                onChange={(e) =>
-                                                    setCurrentProduct({ ...currentProduct, category: e.target.value })
-                                                }
-                                                className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none"
+                                                onChange={(e) => setCurrentProduct({ ...currentProduct, category: e.target.value })}
+                                                className="admin-input"
                                             >
                                                 {CATEGORIES.map((cat) => (
                                                     <option key={cat} value={cat}>
@@ -373,54 +340,38 @@ export default function AdminPage() {
                                     </div>
 
                                     <div>
-                                        <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                            Tagline
-                                        </label>
+                                        <label className="admin-label">Tagline</label>
                                         <input
                                             type="text"
                                             value={currentProduct.tagline}
-                                            onChange={(e) =>
-                                                setCurrentProduct({ ...currentProduct, tagline: e.target.value })
-                                            }
-                                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
+                                            onChange={(e) => setCurrentProduct({ ...currentProduct, tagline: e.target.value })}
+                                            className="admin-input"
                                             placeholder="Short editorial subtitle"
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                            Description
-                                        </label>
+                                        <label className="admin-label">Description</label>
                                         <textarea
                                             rows={3}
                                             value={currentProduct.description}
-                                            onChange={(e) =>
-                                                setCurrentProduct({ ...currentProduct, description: e.target.value })
-                                            }
-                                            className="w-full bg-[var(--bg-secondary)] border border-[var(--border-light)] rounded-xl p-3 text-[var(--ink)] focus:border-[var(--blue)] focus:bg-white outline-none transition-all"
+                                            onChange={(e) => setCurrentProduct({ ...currentProduct, description: e.target.value })}
+                                            className="admin-input"
                                             placeholder="Materials, print technique, dimensions, or licensing details..."
                                         />
                                     </div>
 
                                     <div>
-                                        <label className="block text-sm font-medium mb-2 text-[var(--ink)]">
-                                            Fallback Studio Icon (if no photo)
-                                        </label>
-                                        <div className="flex flex-wrap gap-2">
+                                        <label className="admin-label">Fallback Studio Icon (if no photo)</label>
+                                        <div className="admin-icon-chips">
                                             {ICON_OPTIONS.map(({ name, label, Icon }) => (
                                                 <button
                                                     key={name}
                                                     type="button"
-                                                    onClick={() =>
-                                                        setCurrentProduct({ ...currentProduct, iconName: name })
-                                                    }
-                                                    className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition-all ${
-                                                        currentProduct.iconName === name
-                                                            ? 'bg-[var(--ink)] text-white border-[var(--ink)]'
-                                                            : 'bg-[var(--bg-secondary)] text-[var(--ink)] border-[var(--border-light)]'
-                                                    }`}
+                                                    onClick={() => setCurrentProduct({ ...currentProduct, iconName: name })}
+                                                    className={`admin-icon-chip ${currentProduct.iconName === name ? 'active' : ''}`}
                                                 >
-                                                    <Icon size={15} /> {label}
+                                                    <Icon size={14} /> {label}
                                                 </button>
                                             ))}
                                         </div>
@@ -428,20 +379,11 @@ export default function AdminPage() {
                                 </form>
                             </div>
 
-                            <div className="p-6 border-t border-[var(--border-light)] flex justify-end gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsEditing(false)}
-                                    className="btn-secondary text-sm"
-                                >
+                            <div className="admin-modal-footer">
+                                <button type="button" onClick={() => setIsEditing(false)} className="btn-secondary">
                                     Cancel
                                 </button>
-                                <button
-                                    type="submit"
-                                    form="productForm"
-                                    disabled={saving || uploading}
-                                    className="btn-primary text-sm"
-                                >
+                                <button type="submit" form="productForm" disabled={saving || uploading} className="btn-primary">
                                     <Save size={16} /> {saving ? 'Saving...' : 'Save Piece'}
                                 </button>
                             </div>
