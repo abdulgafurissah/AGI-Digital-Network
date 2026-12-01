@@ -3,7 +3,7 @@
 import React, { use, useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
-import { ArrowLeft, Star, ShoppingCart, Shield, Shirt, Palette, PenTool, Layers, Package, Sparkles, CheckCircle } from 'lucide-react';
+import { ArrowLeft, Star, ShoppingCart, Shield, Shirt, Palette, PenTool, Layers, Package, Sparkles, CheckCircle, Globe } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const icons = {
@@ -13,6 +13,7 @@ const icons = {
     Layers,
     Package,
     Sparkles,
+    Globe,
 };
 
 export default function ProductPage({ params }) {

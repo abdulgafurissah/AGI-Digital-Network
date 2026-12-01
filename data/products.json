@@ -1,103 +1,152 @@
 [
   {
     "id": 1,
-    "name": "Nexus Analytics Pro",
-    "tagline": "Predict the future of your business.",
-    "category": "Business Intelligence",
-    "price": 299,
+    "name": "MERCHÉ Heavyweight DTF Tee",
+    "tagline": "280GSM combed cotton with ultra-crisp direct-to-film studio print.",
+    "category": "DTF T-Shirts",
+    "price": 38,
     "rating": 4.9,
-    "reviews": 128,
-    "description": "AI-powered data visualization dashboard for enterprise scaling. Predict trends before they happen. Nexus Analytics Pro provides real-time insights into your business performance.",
+    "reviews": 42,
+    "description": "Engineered for brands and creators who refuse flimsy promo tees. Printed with multi-pass DTF ink for gallery-sharp edges, soft hand-feel, and 50+ wash durability.",
     "features": [
-      "Real-time Data Streaming",
-      "Predictive AI Models",
-      "Customizable Dashboards"
+      "280GSM Heavyweight Cotton",
+      "Multi-Pass DTF Print",
+      "Pre-Shrunk Boxy Fit",
+      "Custom Neck Label Ready"
     ],
     "specs": {
-      "Version": "3.2.1",
-      "License": "Per User / Year"
+      "Fabric": "100% Combed Cotton",
+      "Print": "High-Density DTF",
+      "Weight": "280 GSM",
+      "Sizes": "S – XXL"
     },
-    "color": "blue",
-    "iconName": "BarChart3"
+    "color": "#2563EB",
+    "iconName": "Shirt",
+    "image": null
   },
   {
     "id": 2,
-    "name": "Guardian Shield",
-    "tagline": "Unbreakable fortress for your digital assets.",
-    "category": "Cybersecurity",
-    "price": 149,
-    "rating": 4.8,
-    "reviews": 85,
-    "description": "Next-gen firewall and threat detection system using neural networks to block zero-day attacks.",
+    "name": "Signature Brand Drop — 10x DTF Tees",
+    "tagline": "Custom 10-piece DTF t-shirt run for launches, pop-ups, and teams.",
+    "category": "DTF T-Shirts",
+    "price": 290,
+    "rating": 5.0,
+    "reviews": 19,
+    "description": "Launch your brand merch drop without massive minimums. Includes 10 heavyweight DTF-printed tees, artwork prep, and color-calibrated proofing.",
     "features": [
-      "Zero-Day Threat Protection",
-      "Neural Network Analysis"
+      "10 Custom DTF Tees",
+      "Artwork & Color Proofing",
+      "Mixed Size Breakdown",
+      "Fast Studio Turnaround"
     ],
     "specs": {
-      "Version": "2.0.5",
-      "Encryption": "AES-256"
+      "Quantity": "10 Units",
+      "Print": "Full-Color DTF",
+      "GSM": "260–280 GSM",
+      "Proofing": "Included"
     },
-    "color": "purple",
-    "iconName": "Shield"
+    "color": "#0A0D14",
+    "iconName": "Shirt",
+    "image": null
   },
   {
     "id": 3,
-    "name": "Growth Engine X",
-    "tagline": "Automate your path to market dominance.",
-    "category": "Marketing",
-    "price": 199,
-    "rating": 4.7,
-    "reviews": 210,
-    "description": "Automate your entire digital marketing workflow. From social media to email campaigns, Growth Engine X handles it all with intelligent automation and audience targeting.",
+    "name": "Monolith Brand Merch Capsule",
+    "tagline": "Complete wearable identity kit: DTF hoodie, tote, and woven cap.",
+    "category": "Brand Merch",
+    "price": 115,
+    "rating": 5.0,
+    "reviews": 28,
+    "description": "Turn your brand into something people wear with pride. Includes a heavyweight fleece hoodie, organic canvas tote, and structured cap finished with your visual identity.",
     "features": [
-      "Multi-channel Automation",
-      "AI Copywriting Assistant"
+      "DTF & Puff Print Options",
+      "420GSM Fleece Hoodie",
+      "Organic Canvas Tote",
+      "Brand Packaging Included"
     ],
     "specs": {
-      "Integrations": "50+ Tools",
-      "Users": "Unlimited"
+      "Pieces": "3-Item Capsule",
+      "Print": "DTF + Embroidery",
+      "Turnaround": "5–7 Business Days",
+      "Edition": "Studio Batch"
     },
-    "color": "orange",
-    "iconName": "Zap"
+    "color": "#1E40AF",
+    "iconName": "Package",
+    "image": null
   },
   {
     "id": 4,
-    "name": "Flux CRM",
-    "tagline": "Your customer relationships, simplified.",
-    "category": "Business Intelligence",
-    "price": 89,
-    "rating": 4.6,
-    "reviews": 340,
-    "description": "Customer Relationship Management reinvented. Simple, fast, and fully integrated with your stack.",
+    "name": "Brand-First Web Flagship",
+    "tagline": "Minimalist, animated brand website engineered to win clients.",
+    "category": "Web Solutions",
+    "price": 450,
+    "rating": 4.9,
+    "reviews": 33,
+    "description": "A bespoke, mobile-responsive web experience crafted around your brand identity, controlled typography, and visual storytelling—built to turn visitors into bookings.",
     "features": [
-      "Pipeline Management",
-      "Email Integration"
+      "Custom Brand Aesthetic",
+      "Smooth Motion Choreography",
+      "Mobile-First Responsive",
+      "SEO & Conversion Ready"
     ],
     "specs": {
-      "Storage": "1TB Cloud",
-      "Mobile": "Native iOS/Android"
+      "Stack": "Next.js Studio Build",
+      "Design": "Bespoke Art Direction",
+      "Delivery": "7–10 Days",
+      "Support": "Launch Included"
     },
-    "color": "cyan",
-    "iconName": "Search"
+    "color": "#2563EB",
+    "iconName": "Globe",
+    "image": null
   },
   {
     "id": 5,
-    "name": "Quantum Code Assistant",
-    "tagline": "Write better code, faster.",
-    "category": "Development",
-    "price": 49,
-    "rating": 5,
-    "reviews": 56,
-    "description": "IDE extension that suggests architectural improvements and refactors code in real-time.",
+    "name": "MERCHÉ Storefront & Lookbook Web",
+    "tagline": "Editorial e-commerce & merch storefront tailored to your brand.",
+    "category": "Web Solutions",
+    "price": 650,
+    "rating": 5.0,
+    "reviews": 24,
+    "description": "Sell your t-shirts, print pieces, and digital products online with an editorial storefront featuring cart, checkout, and an admin studio to upload new drops anytime.",
     "features": [
-      "Real-time Refactoring",
-      "Security Vulnerability Scan"
+      "Storefront + Cart & Checkout",
+      "Admin Artwork Uploader",
+      "Controlled Grid Typography",
+      "Mobile-Ready Experience"
     ],
     "specs": {
-      "Languages": "JS, Py, Rust, Go +20",
-      "IDE": "VS Code, IntelliJ"
+      "Type": "Brand E-Commerce",
+      "Admin": "Built-In Drop Manager",
+      "Payments": "Paystack / Card Ready",
+      "Delivery": "10–14 Days"
     },
-    "color": "green",
-    "iconName": "Code"
+    "color": "#0A0D14",
+    "iconName": "Layers",
+    "image": null
+  },
+  {
+    "id": 6,
+    "name": "Brand Identity & Visual Storytelling Kit",
+    "tagline": "Logo suite, controlled typography, print/digital pieces, and brand book.",
+    "category": "Brand & Design",
+    "price": 240,
+    "rating": 4.9,
+    "reviews": 36,
+    "description": "Imagery, narrative, and print/digital graphic design with controlled typography—giving your business an unmistakable, cohesive presence across merch and web.",
+    "features": [
+      "Primary & Secondary Marks",
+      "Controlled Type System",
+      "Print & Digital Graphics",
+      "Figma + Vector Files"
+    ],
+    "specs": {
+      "Formats": "SVG, PDF, Figma",
+      "Typography": "Curated Pairing",
+      "Revisions": "2 Studio Rounds",
+      "License": "Full Commercial"
+    },
+    "color": "#38BDF8",
+    "iconName": "Palette",
+    "image": null
   }
 ]

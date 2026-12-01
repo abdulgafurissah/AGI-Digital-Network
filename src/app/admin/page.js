@@ -20,11 +20,10 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 
 const CATEGORIES = [
-    'DTF Apparel',
+    'DTF T-Shirts',
     'Brand Merch',
-    'Graphic Design',
-    'Print & Craft',
-    'Identity Kits',
+    'Web Solutions',
+    'Brand & Design',
 ];
 
 const ICON_OPTIONS = [

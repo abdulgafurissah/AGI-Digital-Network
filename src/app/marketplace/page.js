@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Star, ArrowRight, Shirt, Palette, PenTool, Layers, Package, Sparkles } from 'lucide-react';
+import { Search, Star, ArrowRight, Shirt, Palette, PenTool, Layers, Package, Sparkles, Globe } from 'lucide-react';
 
 const icons = {
     Shirt,
@@ -12,6 +12,7 @@ const icons = {
     Layers,
     Package,
     Sparkles,
+    Globe,
 };
 
 export default function Marketplace() {
@@ -33,7 +34,7 @@ export default function Marketplace() {
             });
     }, []);
 
-    const categories = ['All', 'DTF Apparel', 'Brand Merch', 'Graphic Design', 'Print & Craft', 'Identity Kits'];
+    const categories = ['All', 'DTF T-Shirts', 'Brand Merch', 'Web Solutions', 'Brand & Design'];
 
     const filteredProducts = products.filter(product => {
         const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
