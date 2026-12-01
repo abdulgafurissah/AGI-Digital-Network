@@ -29,6 +29,7 @@ const Navbar = () => {
                 <div className={`nav-links ${isOpen ? 'open' : ''}`}>
                     <Link href="/" onClick={() => setIsOpen(false)}>Home</Link>
                     <Link href="/#services" onClick={() => setIsOpen(false)}>Services</Link>
+                    <Link href="/#projects" onClick={() => setIsOpen(false)}>Projects</Link>
                     <Link href="/marketplace" onClick={() => setIsOpen(false)}>MERCHÉ</Link>
                     <Link href="/#contact" onClick={() => setIsOpen(false)}>Contact</Link>
                 </div>

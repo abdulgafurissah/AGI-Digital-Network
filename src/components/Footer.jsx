@@ -21,6 +21,7 @@ const Footer = () => {
                             <h4>Studio</h4>
                             <a href="/#home">Home</a>
                             <a href="/#services">Capabilities</a>
+                            <a href="/#projects">Selected Works</a>
                             <a href="/marketplace">MERCHÉ Store</a>
                             <a href="/#contact">Book a Call</a>
                         </div>

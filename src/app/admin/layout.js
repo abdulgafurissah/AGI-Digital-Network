@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Package, ExternalLink, Compass } from 'lucide-react';
+import { LayoutDashboard, Package, ExternalLink, Compass, Layers } from 'lucide-react';
 
 const SidebarItem = ({ icon: Icon, label, href, active }) => (
     <Link href={href} className={`admin-nav-item ${active ? 'active' : ''}`}>
@@ -38,6 +38,12 @@ export default function AdminLayout({ children }) {
                         label="Art & Merch"
                         href="/admin"
                         active={pathname === '/admin'}
+                    />
+                    <SidebarItem
+                        icon={Layers}
+                        label="Projects"
+                        href="/admin/projects"
+                        active={pathname.startsWith('/admin/projects')}
                     />
                     <SidebarItem
                         icon={Package}
