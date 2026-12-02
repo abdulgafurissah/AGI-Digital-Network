@@ -47,8 +47,8 @@ const Cart = () => {
         }
     };
 
-    // Only show cart button on marketplace pages or if there are items in the cart
-    const isMarketplace = pathname.startsWith('/marketplace');
+    // Only show cart button on shop pages or if there are items in the cart
+    const isMarketplace = pathname.startsWith('/shop') || pathname.startsWith('/marketplace');
 
     if (!isMarketplace && cart.length === 0) return null;
 

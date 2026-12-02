@@ -64,7 +64,7 @@ export default function CheckoutSuccess({ searchParams }) {
                         <h1 className="text-3xl font-bold mb-4">Payment Successful!</h1>
                         <p className="text-[var(--text-muted)] mb-8">{message}</p>
                         <div className="flex flex-col gap-3">
-                            <Link href="/marketplace" className="btn-primary py-3 flex items-center justify-center gap-2">
+                            <Link href="/shop" className="btn-primary py-3 flex items-center justify-center gap-2">
                                 Continue Shopping <ArrowRight size={18} />
                             </Link>
                             <Link href="/" className="py-3 text-[var(--text-muted)] hover:text-white transition-colors">
@@ -82,10 +82,10 @@ export default function CheckoutSuccess({ searchParams }) {
                         <h1 className="text-3xl font-bold mb-4">Payment Failed</h1>
                         <p className="text-[var(--text-muted)] mb-8">{message}</p>
                         <div className="flex flex-col gap-3">
-                            <Link href="/marketplace" className="btn-primary py-3">
+                            <Link href="/shop" className="btn-primary py-3">
                                 Try Again
                             </Link>
-                            <Link href="/#contact" className="py-3 text-[var(--text-muted)] hover:text-white transition-colors">
+                            <Link href="/contact" className="py-3 text-[var(--text-muted)] hover:text-white transition-colors">
                                 Contact Support
                             </Link>
                         </div>
