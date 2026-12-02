@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "slug": "demo-me-survey-to-report-pipeline",
+    "title": "System Demo: Automated M&E Survey-to-Report Pipeline",
+    "clientType": "NGO & M&E Reference Architecture",
+    "problem": "Field data often arrives in inconsistent spreadsheets, delaying donor updates and program reviews.",
+    "approach": "Connects KoboToolbox or ODK exports directly to automated validation rules, cross-tabulation scripts, a live indicator dashboard, and a structured AI narrative draft.",
+    "results": "Delivers a clean dataset, filterable dashboard, and review-ready report draft in one repeatable workflow—without manual copy-pasting.",
+    "charts": "",
+    "chartPreview": {
+      "type": "bar",
+      "title": "Pipeline Stages Automated",
+      "unit": "%",
+      "labels": [
+        "Validation & PII Strip",
+        "Cross-Tabulation",
+        "Dashboard Sync",
+        "Draft Generation"
+      ],
+      "values": [
+        100,
+        100,
+        100,
+        90
+      ]
+    },
+    "tags": [
+      "M&E Automation",
+      "Survey Cleaning",
+      "System Demo"
+    ],
+    "deliverables": [
+      "Validation Script",
+      "Indicator Dashboard",
+      "AI-Drafted Brief"
+    ],
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": 2,
+    "slug": "demo-multi-wave-market-tracker",
+    "title": "System Demo: Multi-Wave Market & Consumer Tracker",
+    "clientType": "Market Research Reference Architecture",
+    "problem": "Recurring tracking studies require rebuilding the same charts and summary tables after every wave of fieldwork.",
+    "approach": "Standardizes questionnaire coding, automates wave-over-wave comparisons, and publishes interactive client-facing summary views.",
+    "results": "Keeps methodology consistent across waves and lets analysts focus on interpretation rather than slide formatting.",
+    "charts": "",
+    "chartPreview": {
+      "type": "bar",
+      "title": "Automated Output Coverage",
+      "unit": "%",
+      "labels": [
+        "Schema Mapping",
+        "Wave Comparison",
+        "Regional Cuts",
+        "Executive Brief"
+      ],
+      "values": [
+        100,
+        100,
+        100,
+        85
+      ]
+    },
+    "tags": [
+      "Market Research",
+      "Dashboards",
+      "System Demo"
+    ],
+    "deliverables": [
+      "Cleaning Pipeline",
+      "Wave Comparison Dashboard"
+    ],
+    "featured": false,
+    "published": true
+  }
+]

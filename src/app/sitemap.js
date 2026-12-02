@@ -9,13 +9,12 @@ export default function sitemap() {
         '/about',
         '/contact',
         '/privacy-policy',
-        '/shop',
     ];
 
     return routes.map((route) => ({
         url: `${baseUrl}${route}`,
         lastModified: new Date(),
         changeFrequency: route === '' || route === '/insights' ? 'weekly' : 'monthly',
-        priority: route === '' ? 1 : route === '/shop' ? 0.4 : 0.8,
+        priority: route === '' ? 1 : 0.8,
     }));
 }

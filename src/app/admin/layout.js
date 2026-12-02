@@ -8,7 +8,6 @@ import {
     FileSpreadsheet,
     BarChart3,
     Briefcase,
-    Package,
     ExternalLink,
     LogOut,
     Compass,
@@ -72,12 +71,6 @@ export default function AdminLayout({ children }) {
                         href="/admin/services"
                         active={pathname.startsWith('/admin/services')}
                     />
-                    <SidebarItem
-                        icon={Package}
-                        label="Shop (MERCHÉ)"
-                        href="/admin/shop"
-                        active={pathname.startsWith('/admin/shop')}
-                    />
                 </nav>
 
                 <div className="admin-sidebar-footer" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -99,7 +92,7 @@ export default function AdminLayout({ children }) {
                 <header className="admin-topbar">
                     <div>
                         <h1>AGI Network CMS</h1>
-                        <p>Manage case studies, data stories, services, FAQs, leads, and shop inventory.</p>
+                        <p>Manage case studies, data stories, services, FAQs, and inbound leads.</p>
                     </div>
 
                     <Link href="/work" className="btn-secondary">

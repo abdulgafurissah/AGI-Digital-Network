@@ -30,13 +30,6 @@ export default function PrivacyPolicyPage() {
                             Client survey datasets are processed strictly under project confidentiality agreements. Personally identifiable information (PII) is stripped or anonymized before automated analysis or report drafting.
                         </p>
                     </div>
-
-                    <div className="ra-card">
-                        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '8px' }}>3. Shop Orders &amp; Payments</h2>
-                        <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem' }}>
-                            Merchandise and digital product payments on <code>/shop</code> are processed securely via Paystack. AGI Network does not store your card or mobile money credentials.
-                        </p>
-                    </div>
                 </div>
             </section>
         </main>

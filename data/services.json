@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "slug": "pilot",
+    "title": "Pilot — One Survey Automated End to End",
+    "tagline": "Prove the workflow on a single baseline, endline, or market survey before scaling.",
+    "audience": "NGOs, M&E teams, and consultancies with an upcoming survey who want faster turnaround without changing their entire stack.",
+    "timeline": "Typically 5–10 business days after data collection",
+    "included": [
+      "Survey logic & schema audit (KoboToolbox, ODK, Google Forms, or SurveyCTO)",
+      "Automated data cleaning, deduplication, and validation rules",
+      "Statistical summary & cross-tabulation scripts",
+      "Interactive stakeholder dashboard (filtered by region, cohort, or indicator)",
+      "AI-drafted narrative report ready for human review and sign-off"
+    ],
+    "ctaLabel": "Request a quote",
+    "sortOrder": 1
+  },
+  {
+    "id": 2,
+    "slug": "pipeline-build",
+    "title": "Pipeline Build — Custom Recurring Research System",
+    "tagline": "A reusable, documented automation pipeline built around your organization’s recurring surveys.",
+    "audience": "Research firms, multi-program NGOs, and advisory teams running quarterly or multi-country studies.",
+    "timeline": "Scoped per workflow",
+    "included": [
+      "End-to-end architecture from survey design to final report templates",
+      "Automated ingestion from field tools, CSVs, and spreadsheets",
+      "Custom cleaning, weighting, and anomaly-flagging rules",
+      "Branded live dashboard with role-ready exports",
+      "Structured AI report drafting grounded strictly in verified tables",
+      "Team handover, documentation, and walkthrough session"
+    ],
+    "ctaLabel": "Request a quote",
+    "sortOrder": 2
+  },
+  {
+    "id": 3,
+    "slug": "retainer",
+    "title": "Retainer — Monthly Monitoring & Reporting",
+    "tagline": "Ongoing pipeline maintenance, data quality monitoring, and scheduled reporting.",
+    "audience": "Organizations running continuous M&E, tracking studies, or donor-funded programs with monthly/quarterly reporting.",
+    "timeline": "Monthly ongoing partnership",
+    "included": [
+      "Continuous data-quality checks and field enumerator anomaly alerts",
+      "Monthly or quarterly dashboard refreshes and indicator tracking",
+      "AI-assisted draft briefs and donor/executive summaries",
+      "Schema updates as questionnaires evolve across waves",
+      "Priority support for ad-hoc cuts and deep-dive questions"
+    ],
+    "ctaLabel": "Request a quote",
+    "sortOrder": 3
+  }
+]

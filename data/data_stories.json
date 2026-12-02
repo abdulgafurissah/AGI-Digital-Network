@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "slug": "why-survey-reports-stall-after-fieldwork",
+    "title": "Why Survey Reports Stall After Fieldwork — And Where Automation Helps",
+    "summary": "A practical look at the handoff bottlenecks between field collection, spreadsheet cleaning, and final narrative drafting.",
+    "dataSource": "AGI Network Workflow Analysis",
+    "body": "In many NGO and market research teams, fieldwork is tightly scheduled—yet weeks pass between the final interview and the first draft report. Most of that time is spent reconciling inconsistent column names, checking skip-logic errors, rebuilding pivot tables, and copying numbers into slide decks.\n\nBy separating deterministic data cleaning and table generation from narrative drafting, research teams can review verified findings within days rather than weeks—while keeping analysts in full control of interpretation.",
+    "soWhat": "Automating cleaning and table generation frees senior researchers to spend their time on interpretation, stakeholder context, and recommendations instead of spreadsheet housekeeping.",
+    "tags": [
+      "Research Operations",
+      "Survey Automation",
+      "M&E"
+    ],
+    "publishedDate": "2026-11-15",
+    "chart": {
+      "type": "bar",
+      "title": "Where Manual Reporting Time Typically Goes (%)",
+      "unit": "%",
+      "labels": [
+        "Data Cleaning",
+        "Cross-Tabs & Charts",
+        "Drafting & Formatting",
+        "Interpretation"
+      ],
+      "values": [
+        45,
+        25,
+        20,
+        10
+      ]
+    },
+    "featured": true,
+    "published": true
+  }
+]

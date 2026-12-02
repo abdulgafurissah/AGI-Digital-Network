@@ -32,7 +32,6 @@ const Footer = () => {
                             <Link href="/about">About</Link>
                             <Link href="/contact">Book a Free Sample Report</Link>
                             <Link href="/privacy-policy">Privacy Policy</Link>
-                            <Link href="/shop">Shop (Merch &amp; Digital)</Link>
                         </div>
                         <div className="footer-col">
                             <h4>Connect</h4>

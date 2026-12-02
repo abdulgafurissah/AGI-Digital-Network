@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "category": "Process",
+    "question": "Do we need to replace KoboToolbox, ODK, or SurveyCTO?",
+    "answer": "No. We connect directly to the data collection tools your enumerators already use—including KoboToolbox, ODK, SurveyCTO, Google Forms, and Excel/CSV exports—so your field team does not need to retrain.",
+    "sortOrder": 1
+  },
+  {
+    "id": 2,
+    "category": "Accuracy & AI",
+    "question": "How do you prevent AI from hallucinating numbers in reports?",
+    "answer": "Every statistic, percentage, and comparison is computed deterministically in code first. The language model only drafts narrative around verified summary tables and never invents figures.",
+    "sortOrder": 2
+  },
+  {
+    "id": 3,
+    "category": "Security",
+    "question": "How is sensitive respondent or beneficiary data handled?",
+    "answer": "Personally identifiable information (PII) is stripped or hashed during the cleaning stage before any analysis or AI drafting runs. Pipelines can also be deployed within your own cloud environment.",
+    "sortOrder": 3
+  },
+  {
+    "id": 4,
+    "category": "Engagement",
+    "question": "What happens if we only have one survey right now?",
+    "answer": "Start with a Pilot. We automate a single survey end to end so your team can compare the speed, clarity, and cost against manual spreadsheet workflows before committing to a full pipeline.",
+    "sortOrder": 4
+  },
+  {
+    "id": 5,
+    "category": "Geography",
+    "question": "Do you work only in Ghana?",
+    "answer": "We are based in Ghana and work closely with local NGOs, research firms, and consultancies, as well as international teams running multi-country or remote research programs.",
+    "sortOrder": 5
+  }
+]
