@@ -35,9 +35,9 @@ export default function AboutPage() {
             <section className="ra-section">
                 <div className="container ra-grid-2" style={{ alignItems: 'start' }}>
                     <div className="ra-card">
-                        <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '12px' }}>My Story &amp; Focus</h2>
+                        <h2 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '12px' }}>Why AGI Network</h2>
                         <p style={{ color: 'var(--text-muted)', marginBottom: '14px' }}>
-                            [ADD YOUR PERSONAL BIO — share your background in research, software engineering, and why you started automating survey-to-report workflows in Ghana and beyond.]
+                            Based in Accra and working with teams internationally, AGI Network bridges field data collection and executive decision-making through clean, repeatable software pipelines.
                         </p>
                         <p style={{ color: 'var(--text-muted)' }}>
                             Instead of selling generic AI hype, AGI Network focuses on the unglamorous middle of research operations: cleaning messy exports, validating skip logic, generating reliable cross-tabs, and producing clear first-draft reports that analysts can trust and refine.

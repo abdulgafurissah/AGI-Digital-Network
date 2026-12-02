@@ -5,6 +5,8 @@ import HeroPipelinePreview from '@/components/HeroPipelinePreview';
 import InteractivePipeline from '@/components/InteractivePipeline';
 import ResearchChart from '@/components/ResearchChart';
 import MinimalFaq from '@/components/MinimalFaq';
+import AnimatedDataOrb from '@/components/AnimatedDataOrb';
+import Reveal from '@/components/Reveal';
 import { getCaseStudies, getDataStories, getFaqs } from '@/lib/researchData';
 
 export const dynamic = 'force-dynamic';
@@ -40,6 +42,7 @@ export default async function HomePage() {
             <section className="min-hero">
                 <div className="container min-hero-grid">
                     <div>
+                        <AnimatedDataOrb />
                         <span className="min-kicker">AI Research Automation &bull; Ghana &amp; International</span>
                         <h1 className="min-hero-title">
                             From survey to story in <span className="serif-italic">days, not weeks.</span>
@@ -66,7 +69,7 @@ export default async function HomePage() {
 
             {/* 2. THE PROBLEM — Minimalist editorial 3-column */}
             <section className="min-section">
-                <div className="container">
+                <Reveal className="container">
                     <span className="min-kicker">The Bottleneck</span>
                     <h2 className="min-heading">Fieldwork finishes on time. Reporting gets stuck.</h2>
                     <p className="min-lead">
@@ -87,12 +90,12 @@ export default async function HomePage() {
                             <p>Every late field correction forces teams to re-export tables, rebuild charts, and rewrite narrative sections by hand.</p>
                         </div>
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             {/* 3. INTERACTIVE 7-STEP PIPELINE */}
             <section className="min-section">
-                <div className="container">
+                <Reveal className="container">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
                             <span className="min-kicker">The 7-Step Pipeline</span>
@@ -104,12 +107,12 @@ export default async function HomePage() {
                     </div>
 
                     <InteractivePipeline />
-                </div>
+                </Reveal>
             </section>
 
             {/* 4. OUTCOMES — Clean typographic contrast */}
             <section className="min-section">
-                <div className="container">
+                <Reveal className="container">
                     <span className="min-kicker">Outcomes</span>
                     <h2 className="min-heading">Built for speed, auditability, and human sign-off.</h2>
 
@@ -127,12 +130,12 @@ export default async function HomePage() {
                             <p>Connects directly to KoboToolbox, ODK, SurveyCTO, Google Forms, and CSV exports without retraining field staff.</p>
                         </div>
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             {/* 5. FEATURED WORK — Editorial rows */}
             <section className="min-section">
-                <div className="container">
+                <Reveal className="container">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
                             <span className="min-kicker">Work</span>
@@ -165,12 +168,12 @@ export default async function HomePage() {
                             </article>
                         ))}
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             {/* 6. FEATURED DATA STORIES */}
             <section className="min-section">
-                <div className="container">
+                <Reveal className="container">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
                             <span className="min-kicker">Insights</span>
@@ -205,7 +208,7 @@ export default async function HomePage() {
                             </article>
                         ))}
                     </div>
-                </div>
+                </Reveal>
             </section>
 
             {/* 7. FAQ — Clean hairline accordion */}
