@@ -43,19 +43,19 @@ export default function AdminLogin() {
                     <div className="admin-login-icon">
                         <Lock size={24} />
                     </div>
-                    <h1>MERCHÉ Studio Access</h1>
-                    <p>Sign in to upload artwork, DTF tees, and web solutions.</p>
+                    <h1>AGI Network Admin</h1>
+                    <p>Sign in to manage case studies, data stories, leads, and shop items.</p>
                 </div>
 
                 <form onSubmit={handleLogin} className="admin-login-form">
                     <div>
                         <label className="admin-label" htmlFor="admin-password">
-                            Studio Password
+                            Admin Password
                         </label>
                         <input
                             id="admin-password"
                             type="password"
-                            placeholder="Enter studio password"
+                            placeholder="Enter admin password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             className="admin-input"
@@ -66,7 +66,7 @@ export default function AdminLogin() {
                     {error && <p className="admin-error">{error}</p>}
 
                     <button type="submit" className="btn-primary btn-go w-full" disabled={loading}>
-                        {loading ? 'Signing in...' : 'Login to Studio'}
+                        {loading ? 'Signing in...' : 'Sign In'}
                         <span className="go-arrow" aria-hidden="true">
                             <ArrowRight size={15} />
                         </span>
@@ -74,8 +74,8 @@ export default function AdminLogin() {
                 </form>
 
                 <div style={{ marginTop: '24px', textAlign: 'center' }}>
-                    <Link href="/marketplace" className="admin-back-link">
-                        <ArrowLeft size={14} /> Back to MERCHÉ Storefront
+                    <Link href="/" className="admin-back-link">
+                        <ArrowLeft size={14} /> Back to AGI Network
                     </Link>
                 </div>
             </div>

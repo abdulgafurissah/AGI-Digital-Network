@@ -1,396 +1,160 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import {
-    Plus,
-    Edit,
-    Trash2,
-    Package,
-    Save,
-    X,
-    Upload,
-    Image as ImageIcon,
-    Loader2,
-    Shirt,
-    Palette,
-    PenTool,
-    Layers,
-    Globe,
-} from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { Trash2, Mail, Building2, Calendar, ArrowRight } from 'lucide-react';
 
-const CATEGORIES = [
-    'DTF T-Shirts',
-    'Brand Merch',
-    'Web Solutions',
-    'Brand & Design',
-];
+export default function AdminOverviewPage() {
+    const [leads, setLeads] = useState([]);
+    const [counts, setCounts] = useState({ caseStudies: 0, dataStories: 0, services: 0, faqs: 0 });
+    const [loading, setLoading] = useState(true);
 
-const ICON_OPTIONS = [
-    { name: 'Shirt', label: 'DTF Tee', Icon: Shirt },
-    { name: 'Package', label: 'Merch Capsule', Icon: Package },
-    { name: 'Globe', label: 'Web Solution', Icon: Globe },
-    { name: 'Palette', label: 'Brand Kit', Icon: Palette },
-    { name: 'PenTool', label: 'Graphic Design', Icon: PenTool },
-    { name: 'Layers', label: 'Print / Lookbook', Icon: Layers },
-];
-
-export default function AdminPage() {
-    const [products, setProducts] = useState([]);
-    const [isEditing, setIsEditing] = useState(false);
-    const [currentProduct, setCurrentProduct] = useState(null);
-    const [uploading, setUploading] = useState(false);
-    const [uploadError, setUploadError] = useState('');
-    const [saving, setSaving] = useState(false);
+    const loadAll = async () => {
+        setLoading(true);
+        try {
+            const [leadsRes, csRes, dsRes, svcRes, faqRes] = await Promise.all([
+                fetch('/api/leads'),
+                fetch('/api/case-studies'),
+                fetch('/api/data-stories'),
+                fetch('/api/services'),
+                fetch('/api/faqs'),
+            ]);
+            const [leadsData, csData, dsData, svcData, faqData] = await Promise.all([
+                leadsRes.ok ? leadsRes.json() : [],
+                csRes.ok ? csRes.json() : [],
+                dsRes.ok ? dsRes.json() : [],
+                svcRes.ok ? svcRes.json() : [],
+                faqRes.ok ? faqRes.json() : [],
+            ]);
+            setLeads(Array.isArray(leadsData) ? leadsData : []);
+            setCounts({
+                caseStudies: Array.isArray(csData) ? csData.length : 0,
+                dataStories: Array.isArray(dsData) ? dsData.length : 0,
+                services: Array.isArray(svcData) ? svcData.length : 0,
+                faqs: Array.isArray(faqData) ? faqData.length : 0,
+            });
+        } finally {
+            setLoading(false);
+        }
+    };
 
     useEffect(() => {
-        fetchProducts();
+        loadAll();
     }, []);
 
-    const fetchProducts = async () => {
-        const res = await fetch('/api/products');
-        const data = await res.json();
-        setProducts(Array.isArray(data) ? data : []);
-    };
-
-    const handleDelete = async (id) => {
-        if (confirm('Are you sure you want to remove this piece from MERCHÉ?')) {
-            await fetch(`/api/products?id=${id}`, { method: 'DELETE' });
-            fetchProducts();
-        }
-    };
-
-    const handleImageUpload = async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-
-        setUploading(true);
-        setUploadError('');
-
-        try {
-            const formData = new FormData();
-            formData.append('file', file);
-            const res = await fetch('/api/upload', {
-                method: 'POST',
-                body: formData,
-            });
-            const data = await res.json();
-            if (!res.ok) {
-                setUploadError(data.error || 'Upload failed');
-            } else {
-                setCurrentProduct((prev) => ({ ...prev, image: data.url }));
-            }
-        } catch {
-            setUploadError('Network error while uploading image.');
-        } finally {
-            setUploading(false);
-        }
-    };
-
-    const handleSave = async (e) => {
-        e.preventDefault();
-        setSaving(true);
-        try {
-            await fetch('/api/products', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(currentProduct),
-            });
-            setIsEditing(false);
-            setCurrentProduct(null);
-            fetchProducts();
-        } finally {
-            setSaving(false);
-        }
-    };
-
-    const openEdit = (product = {}) => {
-        setUploadError('');
-        setCurrentProduct({
-            id: product.id || null,
-            name: product.name || '',
-            tagline: product.tagline || '',
-            price: product.price ?? 38,
-            description: product.description || '',
-            category: product.category || 'DTF T-Shirts',
-            color: product.color || '#2563EB',
-            iconName: product.iconName || 'Shirt',
-            image: product.image || null,
+    const updateStatus = async (id, status) => {
+        await fetch('/api/leads', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, status }),
         });
-        setIsEditing(true);
+        loadAll();
+    };
+
+    const deleteLead = async (id) => {
+        if (!confirm('Delete this lead inquiry?')) return;
+        await fetch(`/api/leads?id=${id}`, { method: 'DELETE' });
+        loadAll();
     };
 
     return (
         <div>
-            {/* Stats Strip */}
             <div className="admin-stats-grid">
                 <div className="admin-stat-card">
-                    <div className="admin-stat-label">Published Pieces</div>
-                    <div className="admin-stat-value">{products.length}</div>
+                    <div className="admin-stat-label">Leads Captured</div>
+                    <div className="admin-stat-value">{leads.length}</div>
                 </div>
                 <div className="admin-stat-card">
-                    <div className="admin-stat-label">With Studio Artwork</div>
-                    <div className="admin-stat-value accent">
-                        {products.filter((p) => p.image).length}
-                    </div>
+                    <div className="admin-stat-label">Case Studies</div>
+                    <div className="admin-stat-value">{counts.caseStudies}</div>
                 </div>
                 <div className="admin-stat-card">
-                    <div className="admin-stat-label">Storefront Status</div>
-                    <div className="admin-stat-value">MERCHÉ Live</div>
+                    <div className="admin-stat-label">Data Stories</div>
+                    <div className="admin-stat-value">{counts.dataStories}</div>
+                </div>
+                <div className="admin-stat-card">
+                    <div className="admin-stat-label">Services &amp; FAQs</div>
+                    <div className="admin-stat-value">{counts.services + counts.faqs}</div>
                 </div>
             </div>
 
-            {/* Catalog Table */}
-            <div className="admin-card">
-                <div className="admin-card-header">
-                    <div>
-                        <h2>MERCHÉ Catalog</h2>
-                        <p>Manage DTF t-shirts, brand merch, web solutions, and design pieces.</p>
-                    </div>
-                    <button type="button" onClick={() => openEdit()} className="btn-primary">
-                        <Plus size={18} /> Upload Art / Merch
-                    </button>
+            <div className="admin-toolbar" style={{ marginBottom: '20px' }}>
+                <div>
+                    <h2 style={{ fontSize: '1.25rem', fontWeight: 700 }}>Inbound Leads</h2>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+                        Inquiries submitted via the Contact page.
+                    </p>
                 </div>
-
-                <div className="admin-table-wrap">
-                    <table className="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Piece</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th style={{ textAlign: 'right' }}>Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {products.map((product) => (
-                                <tr key={product.id}>
-                                    <td>
-                                        <div className="admin-piece-cell">
-                                            {product.image ? (
-                                                <img
-                                                    src={product.image}
-                                                    alt={product.name}
-                                                    className="admin-thumb"
-                                                />
-                                            ) : (
-                                                <div className="admin-thumb-fallback">
-                                                    <Package size={20} />
-                                                </div>
-                                            )}
-                                            <div>
-                                                <div className="admin-piece-name">{product.name}</div>
-                                                <div className="admin-piece-sub">
-                                                    {product.tagline || 'MERCHÉ Studio Edition'}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <span className="admin-cat-pill">{product.category}</span>
-                                    </td>
-                                    <td className="admin-price">GH₵{product.price}</td>
-                                    <td>
-                                        <div className="admin-actions">
-                                            <button
-                                                type="button"
-                                                onClick={() => openEdit(product)}
-                                                className="admin-icon-btn"
-                                                title="Edit"
-                                            >
-                                                <Edit size={16} />
-                                            </button>
-                                            <button
-                                                type="button"
-                                                onClick={() => handleDelete(product.id)}
-                                                className="admin-icon-btn danger"
-                                                title="Delete"
-                                            >
-                                                <Trash2 size={16} />
-                                            </button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <Link href="/admin/case-studies" className="btn-secondary">
+                        Manage Case Studies <ArrowRight size={14} />
+                    </Link>
+                    <Link href="/admin/data-stories" className="btn-secondary">
+                        Manage Data Stories <ArrowRight size={14} />
+                    </Link>
                 </div>
             </div>
 
-            {/* Add / Edit Modal */}
-            <AnimatePresence>
-                {isEditing && currentProduct && (
-                    <div className="admin-modal-backdrop">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.96, y: 16 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.96, y: 16 }}
-                            className="admin-modal"
-                        >
-                            <div className="admin-modal-header">
+            {loading ? (
+                <div className="admin-stat-card">Loading leads...</div>
+            ) : leads.length === 0 ? (
+                <div className="admin-stat-card" style={{ padding: '32px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                    No leads captured yet. Submissions from <code>/contact</code> will appear here.
+                </div>
+            ) : (
+                <div style={{ display: 'grid', gap: '16px' }}>
+                    {leads.map((lead) => (
+                        <div key={lead.id} className="admin-stat-card" style={{ padding: '20px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginBottom: '12px' }}>
                                 <div>
-                                    <h2>{currentProduct.id ? 'Edit MERCHÉ Piece' : 'Upload New Art or Merch'}</h2>
-                                    <p>Upload your design image and set Ghana Cedi pricing.</p>
+                                    <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>
+                                        {lead.name} — <span style={{ color: 'var(--accent-text)' }}>{lead.organization}</span>
+                                    </h3>
+                                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                                        {lead.email && (
+                                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                                                <Mail size={14} /> {lead.email}
+                                            </span>
+                                        )}
+                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                                            <Building2 size={14} /> {lead.organizationType} &bull; {lead.projectType}
+                                        </span>
+                                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                                            <Calendar size={14} /> Timeline: {lead.timeline}
+                                        </span>
+                                    </div>
                                 </div>
-                                <button
-                                    type="button"
-                                    onClick={() => setIsEditing(false)}
-                                    className="admin-icon-btn"
-                                    aria-label="Close modal"
-                                >
-                                    <X size={18} />
-                                </button>
+
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <select
+                                        value={lead.status || 'new'}
+                                        onChange={(e) => updateStatus(lead.id, e.target.value)}
+                                        className="admin-input"
+                                        style={{ padding: '6px 10px', width: 'auto', fontSize: '0.85rem' }}
+                                        aria-label="Lead status"
+                                    >
+                                        <option value="new">New</option>
+                                        <option value="contacted">Contacted</option>
+                                        <option value="archived">Archived</option>
+                                    </select>
+                                    <button
+                                        type="button"
+                                        onClick={() => deleteLead(lead.id)}
+                                        className="btn-secondary"
+                                        style={{ padding: '8px 10px', color: '#dc2626' }}
+                                        aria-label="Delete lead"
+                                    >
+                                        <Trash2 size={15} />
+                                    </button>
+                                </div>
                             </div>
-
-                            <div className="admin-modal-body">
-                                <form id="productForm" onSubmit={handleSave} className="admin-form">
-                                    {/* Artwork Upload */}
-                                    <div>
-                                        <label className="admin-label">Artwork / Merch Photo</label>
-                                        <div className="admin-upload-box">
-                                            {currentProduct.image ? (
-                                                <div className="admin-upload-preview">
-                                                    <img src={currentProduct.image} alt="Preview" />
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setCurrentProduct({ ...currentProduct, image: null })}
-                                                        className="admin-upload-remove"
-                                                        title="Remove image"
-                                                    >
-                                                        <X size={12} />
-                                                    </button>
-                                                </div>
-                                            ) : (
-                                                <div className="admin-upload-placeholder">
-                                                    <ImageIcon size={28} />
-                                                </div>
-                                            )}
-
-                                            <div>
-                                                <label className="admin-upload-btn">
-                                                    {uploading ? (
-                                                        <>
-                                                            <Loader2 size={16} className="spin" /> Uploading...
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <Upload size={16} /> Choose Image
-                                                        </>
-                                                    )}
-                                                    <input
-                                                        type="file"
-                                                        accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
-                                                        onChange={handleImageUpload}
-                                                        className="hidden"
-                                                    />
-                                                </label>
-                                                <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '8px' }}>
-                                                    PNG, JPG, WEBP, or SVG up to 10MB.
-                                                </p>
-                                                {uploadError && <p className="admin-error" style={{ textAlign: 'left', marginTop: '4px' }}>{uploadError}</p>}
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div className="admin-form-grid">
-                                        <div className="admin-form-full">
-                                            <label className="admin-label">Title</label>
-                                            <input
-                                                type="text"
-                                                value={currentProduct.name}
-                                                onChange={(e) => setCurrentProduct({ ...currentProduct, name: e.target.value })}
-                                                className="admin-input"
-                                                placeholder="e.g. Cobalt Heavyweight DTF Tee"
-                                                required
-                                            />
-                                        </div>
-
-                                        <div>
-                                            <label className="admin-label">Price (GH₵)</label>
-                                            <input
-                                                type="number"
-                                                min="0"
-                                                step="0.01"
-                                                value={currentProduct.price}
-                                                onChange={(e) =>
-                                                    setCurrentProduct({
-                                                        ...currentProduct,
-                                                        price: parseFloat(e.target.value) || 0,
-                                                    })
-                                                }
-                                                className="admin-input"
-                                                required
-                                            />
-                                        </div>
-
-                                        <div>
-                                            <label className="admin-label">Category</label>
-                                            <select
-                                                value={currentProduct.category}
-                                                onChange={(e) => setCurrentProduct({ ...currentProduct, category: e.target.value })}
-                                                className="admin-input"
-                                            >
-                                                {CATEGORIES.map((cat) => (
-                                                    <option key={cat} value={cat}>
-                                                        {cat}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label className="admin-label">Tagline</label>
-                                        <input
-                                            type="text"
-                                            value={currentProduct.tagline}
-                                            onChange={(e) => setCurrentProduct({ ...currentProduct, tagline: e.target.value })}
-                                            className="admin-input"
-                                            placeholder="Short editorial subtitle"
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="admin-label">Description</label>
-                                        <textarea
-                                            rows={3}
-                                            value={currentProduct.description}
-                                            onChange={(e) => setCurrentProduct({ ...currentProduct, description: e.target.value })}
-                                            className="admin-input"
-                                            placeholder="Materials, print technique, dimensions, or licensing details..."
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="admin-label">Fallback Studio Icon (if no photo)</label>
-                                        <div className="admin-icon-chips">
-                                            {ICON_OPTIONS.map(({ name, label, Icon }) => (
-                                                <button
-                                                    key={name}
-                                                    type="button"
-                                                    onClick={() => setCurrentProduct({ ...currentProduct, iconName: name })}
-                                                    className={`admin-icon-chip ${currentProduct.iconName === name ? 'active' : ''}`}
-                                                >
-                                                    <Icon size={14} /> {label}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-
-                            <div className="admin-modal-footer">
-                                <button type="button" onClick={() => setIsEditing(false)} className="btn-secondary">
-                                    Cancel
-                                </button>
-                                <button type="submit" form="productForm" disabled={saving || uploading} className="btn-primary">
-                                    <Save size={16} /> {saving ? 'Saving...' : 'Save Piece'}
-                                </button>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
+                            <p style={{ fontSize: '0.93rem', color: 'var(--text-main)', whiteSpace: 'pre-wrap' }}>
+                                {lead.message}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
