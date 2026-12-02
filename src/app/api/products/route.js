@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getProducts, saveProduct, deleteProduct } from '@/lib/data';
+import { requireAdminSession } from '@/lib/apiHelpers';
 
 export async function GET() {
     const products = await getProducts();
@@ -7,12 +8,16 @@ export async function GET() {
 }
 
 export async function POST(request) {
+    const denied = await requireAdminSession();
+    if (denied) return denied;
     const body = await request.json();
     const saved = await saveProduct(body);
     return NextResponse.json(saved);
 }
 
 export async function DELETE(request) {
+    const denied = await requireAdminSession();
+    if (denied) return denied;
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
     if (id) {

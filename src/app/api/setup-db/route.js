@@ -32,6 +32,19 @@ export async function GET() {
         );
     `);
 
+        // Create content & leads tables
+        for (const table of ['case_studies', 'data_stories', 'services', 'faqs', 'leads']) {
+            await db.query(`
+                CREATE TABLE IF NOT EXISTS ${table} (
+                    id SERIAL PRIMARY KEY,
+                    slug VARCHAR(255),
+                    payload JSONB NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            `);
+        }
+
         // Seed Admin User (password: admin123 hashed roughly for demo, in real life use bcrypt)
         // $2a$10$Xw... is a sample bcrypt hash for 'admin123'
         // To generate a real one: await bcrypt.hash('admin123', 10)

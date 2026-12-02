@@ -1,11 +1,14 @@
 import { NextResponse } from 'next/server';
 import { mkdir, writeFile } from 'fs/promises';
 import path from 'path';
+import { requireAdminSession } from '@/lib/apiHelpers';
 
 const ALLOWED_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg']);
 const MAX_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
 
 export async function POST(request) {
+    const denied = await requireAdminSession();
+    if (denied) return denied;
     try {
         const formData = await request.formData();
         const file = formData.get('file');
