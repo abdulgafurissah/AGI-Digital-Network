@@ -1,9 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Clock, ShieldCheck, CheckCircle2, FileSpreadsheet, ChevronDown } from 'lucide-react';
-import HeroDashboardPreview from '@/components/HeroDashboardPreview';
-import PipelineSteps from '@/components/PipelineSteps';
+import { ArrowRight } from 'lucide-react';
+import HeroPipelinePreview from '@/components/HeroPipelinePreview';
+import InteractivePipeline from '@/components/InteractivePipeline';
 import ResearchChart from '@/components/ResearchChart';
+import MinimalFaq from '@/components/MinimalFaq';
 import { getCaseStudies, getDataStories, getFaqs } from '@/lib/researchData';
 
 export const dynamic = 'force-dynamic';
@@ -35,22 +36,17 @@ export default async function HomePage() {
 
     return (
         <main>
-            {/* 1. HERO */}
-            <section className="hero-section" style={{ paddingBottom: '72px' }}>
-                <div className="container hero-container">
-                    <div className="hero-content">
-                        <div className="badge">
-                            <span className="badge-text">AI Research Automation &bull; Ghana &amp; International</span>
-                        </div>
-
-                        <h1 className="hero-title" style={{ fontSize: 'clamp(2.3rem, 4.5vw, 3.6rem)' }}>
+            {/* 1. HERO — Calm, spacious, interactive */}
+            <section className="min-hero">
+                <div className="container min-hero-grid">
+                    <div>
+                        <span className="min-kicker">AI Research Automation &bull; Ghana &amp; International</span>
+                        <h1 className="min-hero-title">
                             From survey to story in <span className="serif-italic">days, not weeks.</span>
                         </h1>
-
-                        <p className="hero-description">
+                        <p className="min-hero-sub">
                             I build automated research systems—from survey design and data cleaning to live dashboards and AI-drafted reports—for NGOs, research firms, and consultancies.
                         </p>
-
                         <div className="hero-buttons">
                             <Link href="/contact?type=sample-report" className="btn-primary btn-go">
                                 Book a Free Sample Report
@@ -64,142 +60,108 @@ export default async function HomePage() {
                         </div>
                     </div>
 
-                    <div className="hero-visual" style={{ minHeight: 'auto' }}>
-                        <HeroDashboardPreview />
-                    </div>
+                    <HeroPipelinePreview />
                 </div>
             </section>
 
-            {/* 2. THE PROBLEM */}
-            <section className="ra-section-alt">
+            {/* 2. THE PROBLEM — Minimalist editorial 3-column */}
+            <section className="min-section">
                 <div className="container">
-                    <div className="section-header" style={{ maxWidth: '720px', marginBottom: '36px' }}>
-                        <span className="kicker">
-                            <span className="kicker-dot" aria-hidden="true"></span>
-                            The Bottleneck
-                        </span>
-                        <h2 className="section-title">Fieldwork finishes on time. Reporting gets stuck.</h2>
-                        <p className="section-subtitle" style={{ margin: 0 }}>
-                            Most research teams do not have a data collection problem—they have a post-collection workflow problem.
-                        </p>
-                    </div>
+                    <span className="min-kicker">The Bottleneck</span>
+                    <h2 className="min-heading">Fieldwork finishes on time. Reporting gets stuck.</h2>
+                    <p className="min-lead">
+                        Most research teams do not have a data collection problem—they lose weeks in manual spreadsheet handoffs.
+                    </p>
 
-                    <div className="ra-grid-3">
-                        <div className="ra-card">
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Manual Spreadsheet Cleaning</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                Analysts spend days fixing inconsistent labels, duplicate submissions, and broken skip logic before a single chart is built.
-                            </p>
+                    <div className="min-3col-editorial">
+                        <div className="min-editorial-item">
+                            <h3>Manual Cleaning</h3>
+                            <p>Analysts spend days fixing inconsistent labels, duplicate IDs, and broken skip logic before a single chart is built.</p>
                         </div>
-                        <div className="ra-card">
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Delayed Stakeholder Decisions</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                By the time cross-tabs and slide decks reach program leads or donors, the window to adjust field operations has already closed.
-                            </p>
+                        <div className="min-editorial-item">
+                            <h3>Delayed Decisions</h3>
+                            <p>By the time cross-tabs and slide decks reach program leads or donors, the window to act on findings has narrowed.</p>
                         </div>
-                        <div className="ra-card">
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Repeated Copy-Paste Errors</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                Every late data correction forces teams to manually re-export tables, update charts, and rewrite narrative sections by hand.
-                            </p>
+                        <div className="min-editorial-item">
+                            <h3>Repeated Rework</h3>
+                            <p>Every late field correction forces teams to re-export tables, rebuild charts, and rewrite narrative sections by hand.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 3. THE 7-STEP PIPELINE */}
-            <section className="ra-section">
+            {/* 3. INTERACTIVE 7-STEP PIPELINE */}
+            <section className="min-section">
                 <div className="container">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
-                            <span className="kicker">
-                                <span className="kicker-dot" aria-hidden="true"></span>
-                                The 7-Step Pipeline
-                            </span>
-                            <h2 className="section-title">One connected workflow from questionnaire to report</h2>
+                            <span className="min-kicker">The 7-Step Pipeline</span>
+                            <h2 className="min-heading">One connected flow from questionnaire to report.</h2>
                         </div>
                         <Link href="/how-it-works" className="btn-secondary">
-                            Explore Full Pipeline <ArrowRight size={15} />
+                            Full Walkthrough <ArrowRight size={15} />
                         </Link>
                     </div>
 
-                    <PipelineSteps />
+                    <InteractivePipeline />
                 </div>
             </section>
 
-            {/* 4. OUTCOMES */}
-            <section className="ra-section-alt">
+            {/* 4. OUTCOMES — Clean typographic contrast */}
+            <section className="min-section">
                 <div className="container">
-                    <div className="section-header" style={{ maxWidth: '680px', marginBottom: '36px' }}>
-                        <span className="kicker">
-                            <span className="kicker-dot" aria-hidden="true"></span>
-                            Outcomes
-                        </span>
-                        <h2 className="section-title">Built for accuracy, speed, and human sign-off</h2>
-                    </div>
+                    <span className="min-kicker">Outcomes</span>
+                    <h2 className="min-heading">Built for speed, auditability, and human sign-off.</h2>
 
-                    <div className="ra-grid-3">
-                        <div className="ra-card">
-                            <Clock size={24} color="#0F766E" style={{ marginBottom: '12px' }} />
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Reports in days, not weeks</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                Reusable cleaning and analysis scripts run as soon as field data arrives, cutting out repetitive spreadsheet preparation.
-                            </p>
+                    <div className="min-3col-editorial">
+                        <div className="min-editorial-item">
+                            <h3>Days, not weeks</h3>
+                            <p>Reusable cleaning and cross-tab scripts run as soon as field data arrives, removing repetitive spreadsheet prep.</p>
                         </div>
-                        <div className="ra-card">
-                            <ShieldCheck size={24} color="#0F766E" style={{ marginBottom: '12px' }} />
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Verified numbers, zero guesswork</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                Calculations happen deterministically in code before AI drafts the narrative—so every figure traces back to a verified table.
-                            </p>
+                        <div className="min-editorial-item">
+                            <h3>Verified numbers</h3>
+                            <p>Every statistic is computed deterministically in code before AI drafts the narrative—zero invented figures.</p>
                         </div>
-                        <div className="ra-card">
-                            <CheckCircle2 size={24} color="#0F766E" style={{ marginBottom: '12px' }} />
-                            <h3 style={{ fontSize: '1.08rem', fontWeight: 700, marginBottom: '8px' }}>Works with your current tools</h3>
-                            <p style={{ color: 'var(--text-muted)', fontSize: '0.93rem' }}>
-                                Integrates with KoboToolbox, ODK, SurveyCTO, Google Forms, and Excel/CSV without forcing field teams to learn new software.
-                            </p>
+                        <div className="min-editorial-item">
+                            <h3>Your existing tools</h3>
+                            <p>Connects directly to KoboToolbox, ODK, SurveyCTO, Google Forms, and CSV exports without retraining field staff.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* 5. FEATURED CASE STUDIES */}
-            <section className="ra-section">
+            {/* 5. FEATURED WORK — Editorial rows */}
+            <section className="min-section">
                 <div className="container">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
-                            <span className="kicker">
-                                <span className="kicker-dot" aria-hidden="true"></span>
-                                Work &amp; Case Studies
-                            </span>
-                            <h2 className="section-title">Applied Research Systems</h2>
+                            <span className="min-kicker">Work</span>
+                            <h2 className="min-heading">Applied research systems.</h2>
                         </div>
                         <Link href="/work" className="btn-secondary">
-                            View All Work <ArrowRight size={15} />
+                            All Case Studies <ArrowRight size={15} />
                         </Link>
                     </div>
 
-                    <div className="ra-grid-2">
+                    <div className="min-work-list">
                         {featuredStudies.map((study) => (
-                            <article key={study.id} className="ra-card" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-                                    <span className="ra-tag">{study.clientType}</span>
-                                    <FileSpreadsheet size={18} color="#475569" />
+                            <article key={study.id} className="min-work-row">
+                                <div style={{ display: 'grid', gap: '12px' }}>
+                                    <div>
+                                        <span className="ra-tag">{study.clientType}</span>
+                                    </div>
+                                    <h3 style={{ fontSize: '1.4rem', fontWeight: 700, color: 'var(--ink)' }}>{study.title}</h3>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>{study.problem}</p>
+                                    <p style={{ color: 'var(--ink)', fontSize: '0.94rem' }}>
+                                        <strong>Outcome:</strong> {study.results}
+                                    </p>
+                                    <div style={{ paddingTop: '4px' }}>
+                                        <Link href="/work" style={{ color: 'var(--accent-text)', fontWeight: 600, fontSize: '0.92rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                            Explore case study <ArrowRight size={15} />
+                                        </Link>
+                                    </div>
                                 </div>
-                                <h3 style={{ fontSize: '1.22rem', fontWeight: 700, color: 'var(--ink)' }}>{study.title}</h3>
-                                <p style={{ fontSize: '0.93rem', color: 'var(--text-muted)' }}>
-                                    <strong style={{ color: 'var(--ink)' }}>Problem:</strong> {study.problem}
-                                </p>
-                                <p style={{ fontSize: '0.93rem', color: 'var(--text-muted)' }}>
-                                    <strong style={{ color: 'var(--ink)' }}>Results:</strong> {study.results}
-                                </p>
                                 <ResearchChart chart={study.chartPreview} image={study.charts} alt={study.title} />
-                                <div style={{ marginTop: 'auto', paddingTop: '8px' }}>
-                                    <Link href="/work" style={{ color: 'var(--accent-text)', fontWeight: 600, fontSize: '0.92rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                                        Read case study <ArrowRight size={15} />
-                                    </Link>
-                                </div>
                             </article>
                         ))}
                     </div>
@@ -207,75 +169,60 @@ export default async function HomePage() {
             </section>
 
             {/* 6. FEATURED DATA STORIES */}
-            <section className="ra-section-alt">
+            <section className="min-section">
                 <div className="container">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '20px' }}>
                         <div>
-                            <span className="kicker">
-                                <span className="kicker-dot" aria-hidden="true"></span>
-                                Insights &amp; Data Stories
-                            </span>
-                            <h2 className="section-title">Chart + Insight + &ldquo;So What?&rdquo;</h2>
+                            <span className="min-kicker">Insights</span>
+                            <h2 className="min-heading">Data stories: chart, insight, and &ldquo;so what?&rdquo;</h2>
                         </div>
                         <Link href="/insights" className="btn-secondary">
                             All Insights <ArrowRight size={15} />
                         </Link>
                     </div>
 
-                    <div className="ra-grid-2">
+                    <div className="min-work-list">
                         {featuredStories.map((story) => (
-                            <article key={story.id} className="ra-card" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                                    {story.publishedDate} &bull; Source: {story.dataSource}
-                                </div>
-                                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--ink)' }}>{story.title}</h3>
-                                <p style={{ fontSize: '0.94rem', color: 'var(--text-muted)' }}>{story.summary}</p>
-                                <ResearchChart chart={story.chart} image={story.chartImage} alt={story.title} />
-                                {story.soWhat && (
-                                    <div style={{ padding: '12px 14px', background: 'rgba(15, 118, 110, 0.07)', borderRadius: '10px', fontSize: '0.9rem' }}>
-                                        <strong style={{ color: 'var(--accent-text)' }}>So what?</strong> {story.soWhat}
+                            <article key={story.id} className="min-work-row">
+                                <div style={{ display: 'grid', gap: '12px' }}>
+                                    <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                                        {story.publishedDate} &bull; {story.dataSource}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--ink)' }}>{story.title}</h3>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem' }}>{story.summary}</p>
+                                    {story.soWhat && (
+                                        <p style={{ fontSize: '0.93rem', color: 'var(--ink)' }}>
+                                            <strong style={{ color: 'var(--accent-text)' }}>So what?</strong> {story.soWhat}
+                                        </p>
+                                    )}
+                                    <div style={{ paddingTop: '4px' }}>
+                                        <Link href="/insights" style={{ color: 'var(--accent-text)', fontWeight: 600, fontSize: '0.92rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                            Read story <ArrowRight size={15} />
+                                        </Link>
                                     </div>
-                                )}
-                                <Link href="/insights" style={{ color: 'var(--accent-text)', fontWeight: 600, fontSize: '0.92rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                                    Read full data story <ArrowRight size={15} />
-                                </Link>
+                                </div>
+                                <ResearchChart chart={story.chart} image={story.chartImage} alt={story.title} />
                             </article>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* 7. FAQ */}
-            <section className="ra-section">
-                <div className="container" style={{ maxWidth: '860px' }}>
-                    <div className="section-header text-center" style={{ marginBottom: '36px' }}>
-                        <span className="kicker">
-                            <span className="kicker-dot" aria-hidden="true"></span>
-                            FAQ
-                        </span>
-                        <h2 className="section-title">Common Questions</h2>
-                    </div>
-
-                    <div style={{ display: 'grid', gap: '14px' }}>
-                        {faqs.map((faq) => (
-                            <details key={faq.id} className="ra-faq-item">
-                                <summary>
-                                    <span>{faq.question}</span>
-                                    <ChevronDown size={18} aria-hidden="true" />
-                                </summary>
-                                <p>{faq.answer}</p>
-                            </details>
-                        ))}
-                    </div>
+            {/* 7. FAQ — Clean hairline accordion */}
+            <section className="min-section">
+                <div className="container" style={{ maxWidth: '820px' }}>
+                    <span className="min-kicker">FAQ</span>
+                    <h2 className="min-heading">Common questions.</h2>
+                    <MinimalFaq faqs={faqs} />
                 </div>
             </section>
 
             {/* 8. FINAL CTA */}
-            <section className="ra-section" style={{ paddingTop: '16px' }}>
+            <section className="min-section" style={{ paddingBottom: '120px' }}>
                 <div className="container">
                     <div className="ra-cta-banner">
                         <div>
-                            <h2>See what your own survey looks like automated.</h2>
+                            <h2>See your own survey automated.</h2>
                             <p>
                                 Share a sample questionnaire or anonymized export and I will walk you through a working sample dashboard and draft brief.
                             </p>
