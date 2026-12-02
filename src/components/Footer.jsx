@@ -1,5 +1,6 @@
 import React from 'react';
-import { Compass, Twitter, Linkedin, Facebook, Mail } from 'lucide-react';
+import Link from 'next/link';
+import { Compass, Linkedin, Twitter, Mail } from 'lucide-react';
 
 const Footer = () => {
     return (
@@ -13,32 +14,38 @@ const Footer = () => {
                             </span>
                             <span>AGI <span className="highlight">Network</span></span>
                         </div>
-                        <p>Strategic branding, market research, and digital marketing for ambitious businesses.</p>
+                        <p>
+                            AI Research Automation for NGOs, research firms, and consultancies in Ghana and internationally. From survey to story in days, not weeks.
+                        </p>
                     </div>
 
                     <div className="footer-links-group">
                         <div className="footer-col">
-                            <h4>Studio</h4>
-                            <a href="/#home">Home</a>
-                            <a href="/#services">Capabilities</a>
-                            <a href="/#projects">Selected Works</a>
-                            <a href="/marketplace">MERCHÉ Store</a>
-                            <a href="/#contact">Book a Call</a>
+                            <h4>Research Systems</h4>
+                            <Link href="/services">Services</Link>
+                            <Link href="/how-it-works">How It Works</Link>
+                            <Link href="/work">Work &amp; Case Studies</Link>
+                            <Link href="/insights">Insights</Link>
                         </div>
                         <div className="footer-col">
-                            <h4>Services</h4>
-                            <a href="/#services">Brand Design &amp; Identity</a>
-                            <a href="/#services">Visual Storytelling</a>
-                            <a href="/#services">Graphic Design</a>
-                            <a href="/#services">Merch &amp; DTF T-Shirts</a>
+                            <h4>Company</h4>
+                            <Link href="/about">About</Link>
+                            <Link href="/contact">Book a Free Sample Report</Link>
+                            <Link href="/privacy-policy">Privacy Policy</Link>
+                            <Link href="/shop">Shop (Merch &amp; Digital)</Link>
                         </div>
                         <div className="footer-col">
                             <h4>Connect</h4>
                             <div className="social-icons">
-                                <a href="#" className="social-link"><Twitter size={20} /></a>
-                                <a href="#" className="social-link"><Linkedin size={20} /></a>
-                                <a href="#" className="social-link"><Facebook size={20} /></a>
-                                <a href="#" className="social-link"><Mail size={20} /></a>
+                                <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn">
+                                    <Linkedin size={20} />
+                                </a>
+                                <a href="https://x.com" target="_blank" rel="noreferrer" className="social-link" aria-label="X (Twitter)">
+                                    <Twitter size={20} />
+                                </a>
+                                <Link href="/contact" className="social-link" aria-label="Email via Contact Form">
+                                    <Mail size={20} />
+                                </Link>
                             </div>
                         </div>
                     </div>
