@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "name": "MERCHÉ Heavyweight DTF Tee",
+    "tagline": "280GSM combed cotton with ultra-crisp direct-to-film studio print.",
+    "category": "DTF T-Shirts",
+    "price": 38,
+    "rating": 4.9,
+    "reviews": 42,
+    "description": "Engineered for brands and creators who refuse flimsy promo tees. Printed with multi-pass DTF ink for gallery-sharp edges, soft hand-feel, and 50+ wash durability.",
+    "features": [
+      "280GSM Heavyweight Cotton",
+      "Multi-Pass DTF Print",
+      "Pre-Shrunk Boxy Fit",
+      "Custom Neck Label Ready"
+    ],
+    "specs": {
+      "Fabric": "100% Combed Cotton",
+      "Print": "High-Density DTF",
+      "Weight": "280 GSM",
+      "Sizes": "S – XXL"
+    },
+    "color": "#2563EB",
+    "iconName": "Shirt",
+    "image": "/uploads/merche-dtf-tee.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Signature Brand Drop — 10x DTF Tees",
+    "tagline": "Custom 10-piece DTF t-shirt run for launches, pop-ups, and teams.",
+    "category": "DTF T-Shirts",
+    "price": 290,
+    "rating": 5.0,
+    "reviews": 19,
+    "description": "Launch your brand merch drop without massive minimums. Includes 10 heavyweight DTF-printed tees, artwork prep, and color-calibrated proofing.",
+    "features": [
+      "10 Custom DTF Tees",
+      "Artwork & Color Proofing",
+      "Mixed Size Breakdown",
+      "Fast Studio Turnaround"
+    ],
+    "specs": {
+      "Quantity": "10 Units",
+      "Print": "Full-Color DTF",
+      "GSM": "260–280 GSM",
+      "Proofing": "Included"
+    },
+    "color": "#0A0D14",
+    "iconName": "Shirt",
+    "image": "/uploads/merche-dtf-drop.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Monolith Brand Merch Capsule",
+    "tagline": "Complete wearable identity kit: DTF hoodie, tote, and woven cap.",
+    "category": "Brand Merch",
+    "price": 115,
+    "rating": 5.0,
+    "reviews": 28,
+    "description": "Turn your brand into something people wear with pride. Includes a heavyweight fleece hoodie, organic canvas tote, and structured cap finished with your visual identity.",
+    "features": [
+      "DTF & Puff Print Options",
+      "420GSM Fleece Hoodie",
+      "Organic Canvas Tote",
+      "Brand Packaging Included"
+    ],
+    "specs": {
+      "Pieces": "3-Item Capsule",
+      "Print": "DTF + Embroidery",
+      "Turnaround": "5–7 Business Days",
+      "Edition": "Studio Batch"
+    },
+    "color": "#1E40AF",
+    "iconName": "Package",
+    "image": "/uploads/merche-capsule.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Brand-First Web Flagship",
+    "tagline": "Minimalist, animated brand website engineered to win clients.",
+    "category": "Web Solutions",
+    "price": 450,
+    "rating": 4.9,
+    "reviews": 33,
+    "description": "A bespoke, mobile-responsive web experience crafted around your brand identity, controlled typography, and visual storytelling—built to turn visitors into bookings.",
+    "features": [
+      "Custom Brand Aesthetic",
+      "Smooth Motion Choreography",
+      "Mobile-First Responsive",
+      "SEO & Conversion Ready"
+    ],
+    "specs": {
+      "Stack": "Next.js Studio Build",
+      "Design": "Bespoke Art Direction",
+      "Delivery": "7–10 Days",
+      "Support": "Launch Included"
+    },
+    "color": "#2563EB",
+    "iconName": "Globe",
+    "image": "/uploads/merche-web-flagship.jpg"
+  },
+  {
+    "id": 5,
+    "name": "MERCHÉ Storefront & Lookbook Web",
+    "tagline": "Editorial e-commerce & merch storefront tailored to your brand.",
+    "category": "Web Solutions",
+    "price": 650,
+    "rating": 5.0,
+    "reviews": 24,
+    "description": "Sell your t-shirts, print pieces, and digital products online with an editorial storefront featuring cart, checkout, and an admin studio to upload new drops anytime.",
+    "features": [
+      "Storefront + Cart & Checkout",
+      "Admin Artwork Uploader",
+      "Controlled Grid Typography",
+      "Mobile-Ready Experience"
+    ],
+    "specs": {
+      "Type": "Brand E-Commerce",
+      "Admin": "Built-In Drop Manager",
+      "Payments": "Paystack / Card Ready",
+      "Delivery": "10–14 Days"
+    },
+    "color": "#0A0D14",
+    "iconName": "Layers",
+    "image": "/uploads/merche-storefront-web.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Brand Identity & Visual Storytelling Kit",
+    "tagline": "Logo suite, controlled typography, print/digital pieces, and brand book.",
+    "category": "Brand & Design",
+    "price": 240,
+    "rating": 4.9,
+    "reviews": 36,
+    "description": "Imagery, narrative, and print/digital graphic design with controlled typography—giving your business an unmistakable, cohesive presence across merch and web.",
+    "features": [
+      "Primary & Secondary Marks",
+      "Controlled Type System",
+      "Print & Digital Graphics",
+      "Figma + Vector Files"
+    ],
+    "specs": {
+      "Formats": "SVG, PDF, Figma",
+      "Typography": "Curated Pairing",
+      "Revisions": "2 Studio Rounds",
+      "License": "Full Commercial"
+    },
+    "color": "#38BDF8",
+    "iconName": "Palette",
+    "image": "/uploads/merche-brand-kit.jpg"
+  }
+]

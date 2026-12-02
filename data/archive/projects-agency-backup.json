@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "Monolith Streetwear — Brand & DTF Capsule",
+    "client": "Monolith Apparel",
+    "category": "Merch & DTF",
+    "year": "2026",
+    "description": "End-to-end visual identity, custom DTF t-shirt graphics, and heavyweight capsule packaging designed for a sold-out Accra & London pop-up drop.",
+    "deliverables": [
+      "Brand Identity",
+      "DTF T-Shirts",
+      "Packaging Design"
+    ],
+    "image": "/uploads/merche-dtf-tee.jpg",
+    "link": "/marketplace/1",
+    "featured": true
+  },
+  {
+    "id": 2,
+    "title": "Aurelia Studio — Brand-First Web Flagship",
+    "client": "Aurelia Creative",
+    "category": "Web Design",
+    "year": "2026",
+    "description": "A minimalist, typography-led studio website built around controlled Swiss grids, fluid scroll choreography, and high-converting inquiry flows.",
+    "deliverables": [
+      "Web Design",
+      "Art Direction",
+      "Typography System"
+    ],
+    "image": "/uploads/merche-web-flagship.jpg",
+    "link": "/marketplace/4",
+    "featured": false
+  },
+  {
+    "id": 3,
+    "title": "Kroma Collective — Identity & Visual Storytelling",
+    "client": "Kroma Labs",
+    "category": "Brand Identity",
+    "year": "2026",
+    "description": "Complete brand architecture, embossed stationery, editorial guidelines, and print/digital storytelling assets crafted for category authority.",
+    "deliverables": [
+      "Logo Suite",
+      "Brand Guidelines",
+      "Print & Digital"
+    ],
+    "image": "/uploads/merche-brand-kit.jpg",
+    "link": "/marketplace/6",
+    "featured": false
+  }
+]
