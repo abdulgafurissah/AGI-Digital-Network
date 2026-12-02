@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminSession } from '@/lib/apiHelpers';
 import { getLeads, saveLead, deleteLead } from '@/lib/researchData';
-import { sendEmailNotification, sendOpenWaNotification } from '@/lib/notifications';
 
 export async function GET() {
     const denied = await requireAdminSession();
@@ -28,7 +27,7 @@ export async function POST(request) {
             );
         }
 
-        const leadPayload = {
+        const saved = await saveLead({
             name,
             email,
             organization,
@@ -37,29 +36,9 @@ export async function POST(request) {
             timeline: timeline || 'Flexible',
             message,
             status: 'new',
-        };
-
-        const saved = await saveLead(leadPayload);
-
-        const [emailResult, whatsappResult] = await Promise.all([
-            sendEmailNotification(saved),
-            sendOpenWaNotification(saved),
-        ]);
-
-        const updated = await saveLead({
-            ...saved,
-            notifications: {
-                email: emailResult,
-                whatsapp: whatsappResult,
-            },
         });
 
-        return NextResponse.json({
-            success: true,
-            lead: updated,
-            emailSent: emailResult.sent,
-            whatsappSent: whatsappResult.sent,
-        });
+        return NextResponse.json({ success: true, lead: saved });
     } catch (error) {
         console.error('Lead submission error:', error);
         return NextResponse.json({ error: 'Failed to submit inquiry.' }, { status: 500 });
