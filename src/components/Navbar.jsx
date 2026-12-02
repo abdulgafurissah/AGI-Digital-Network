@@ -6,13 +6,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const NAV_ITEMS = [
-    { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
-    { label: 'How It Works', href: '/how-it-works' },
     { label: 'Work', href: '/work' },
     { label: 'Insights', href: '/insights' },
     { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
 ];
 
 const Navbar = () => {
@@ -55,7 +52,7 @@ const Navbar = () => {
 
                 <div className="nav-actions">
                     <Link href="/contact?type=sample-report" className="btn-primary btn-go desktop-btn">
-                        Book a Free Sample Report
+                        Book Sample Report
                         <span className="go-arrow" aria-hidden="true">
                             <ArrowRight size={15} />
                         </span>
