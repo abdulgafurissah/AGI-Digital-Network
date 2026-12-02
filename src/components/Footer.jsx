@@ -15,7 +15,7 @@ const Footer = () => {
                             <span>AGI <span className="highlight">Network</span></span>
                         </div>
                         <p>
-                            AI Research Automation for NGOs, research firms, and consultancies in Ghana and internationally. From survey to story in days, not weeks.
+                            AI Research Automation for NGOs, research firms, and consultancies in Ghana and internationally.
                         </p>
                     </div>
 

@@ -27,7 +27,7 @@ export default function AboutPage() {
                     </span>
                     <h1>Practical research automation, built for real fieldwork</h1>
                     <p>
-                        I help NGOs, market research firms, and consultancies in Ghana and internationally turn survey data into clear, verified reports without weeks of manual spreadsheet work.
+                        We help NGOs, market research firms, and consultancies in Ghana and internationally turn survey data into clear, verified reports without weeks of manual spreadsheet work.
                     </p>
                 </div>
             </header>

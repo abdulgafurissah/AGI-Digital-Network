@@ -29,7 +29,7 @@ export default async function ContactPage({ searchParams }) {
                     </span>
                     <h1>Book a Free Sample Report or Request a Quote</h1>
                     <p>
-                        Tell me about your organization, survey tools, and reporting timeline. I will reply within one business day.
+                        Tell us about your organization, survey tools, and reporting timeline. We will reply within one business day.
                     </p>
                 </div>
             </header>

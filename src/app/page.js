@@ -43,12 +43,11 @@ export default async function HomePage() {
                 <div className="container min-hero-grid">
                     <div>
                         <AnimatedDataOrb />
-                        <span className="min-kicker">AI Research Automation &bull; Ghana &amp; International</span>
-                        <h1 className="min-hero-title">
-                            From survey to story in <span className="serif-italic">days, not weeks.</span>
+                        <h1 className="min-hero-title" style={{ fontWeight: 800, letterSpacing: '-0.03em' }}>
+                            Research <span style={{ color: 'var(--accent-text)', fontWeight: 400 }}>|</span> AI <span style={{ color: 'var(--accent-text)', fontWeight: 400 }}>|</span> Automation
                         </h1>
                         <p className="min-hero-sub">
-                            I build automated research systems—from survey design and data cleaning to live dashboards and AI-drafted reports—for NGOs, research firms, and consultancies.
+                            We build automated research systems—from survey design and data cleaning to live dashboards and AI-drafted reports—for NGOs, research firms, and consultancies.
                         </p>
                         <div className="hero-buttons">
                             <Link href="/contact?type=sample-report" className="btn-primary btn-go">
@@ -227,7 +226,7 @@ export default async function HomePage() {
                         <div>
                             <h2>See your own survey automated.</h2>
                             <p>
-                                Share a sample questionnaire or anonymized export and I will walk you through a working sample dashboard and draft brief.
+                                Share a sample questionnaire or anonymized export and we will walk you through a working sample dashboard and draft brief.
                             </p>
                         </div>
                         <Link href="/contact?type=sample-report" className="btn-primary btn-go" style={{ background: '#0F766E' }}>
