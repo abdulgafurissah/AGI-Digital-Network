@@ -1,47 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireAdminSession } from '@/lib/apiHelpers';
 import { getLeads, saveLead, deleteLead } from '@/lib/researchData';
-
-async function sendLeadNotification(lead) {
-    const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.LEAD_NOTIFY_EMAIL || 'hello@aginetwork.com';
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'AGI Network <onboarding@resend.dev>';
-
-    if (!apiKey) {
-        return { sent: false, reason: 'RESEND_API_KEY not configured' };
-    }
-
-    try {
-        const res = await fetch('https://api.resend.com/emails', {
-            method: 'POST',
-            headers: {
-                Authorization: `Bearer ${apiKey}`,
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                from: fromEmail,
-                to: [toEmail],
-                reply_to: lead.email || undefined,
-                subject: `New Research Automation Lead: ${lead.organization || lead.name}`,
-                text: [
-                    `Name: ${lead.name}`,
-                    `Email: ${lead.email || 'Not provided'}`,
-                    `Organization: ${lead.organization}`,
-                    `Organization Type: ${lead.organizationType}`,
-                    `Project Type: ${lead.projectType}`,
-                    `Timeline: ${lead.timeline}`,
-                    '',
-                    'Message:',
-                    lead.message,
-                ].join('\n'),
-            }),
-        });
-        return { sent: res.ok };
-    } catch (error) {
-        console.error('Lead email notification failed:', error);
-        return { sent: false };
-    }
-}
+import { sendEmailNotification, sendOpenWaNotification } from '@/lib/notifications';
 
 export async function GET() {
     const denied = await requireAdminSession();
@@ -68,23 +28,37 @@ export async function POST(request) {
             );
         }
 
-        const saved = await saveLead({
+        const leadPayload = {
             name,
             email,
             organization,
             organizationType: organizationType || 'Other',
-            projectType: projectType || 'Pilot',
+            projectType: projectType || 'Sample Report',
             timeline: timeline || 'Flexible',
             message,
             status: 'new',
-        });
+        };
 
-        const emailResult = await sendLeadNotification(saved);
+        const saved = await saveLead(leadPayload);
+
+        const [emailResult, whatsappResult] = await Promise.all([
+            sendEmailNotification(saved),
+            sendOpenWaNotification(saved),
+        ]);
+
+        const updated = await saveLead({
+            ...saved,
+            notifications: {
+                email: emailResult,
+                whatsapp: whatsappResult,
+            },
+        });
 
         return NextResponse.json({
             success: true,
-            lead: saved,
+            lead: updated,
             emailSent: emailResult.sent,
+            whatsappSent: whatsappResult.sent,
         });
     } catch (error) {
         console.error('Lead submission error:', error);

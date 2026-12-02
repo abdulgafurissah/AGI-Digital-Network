@@ -151,6 +151,16 @@ export default function AdminOverviewPage() {
                             <p style={{ fontSize: '0.93rem', color: 'var(--text-main)', whiteSpace: 'pre-wrap' }}>
                                 {lead.message}
                             </p>
+                            {lead.notifications && (
+                                <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '12px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                                    <span className="ra-tag">
+                                        Email: {lead.notifications.email?.sent ? `Sent (${lead.notifications.email.provider})` : 'Not configured'}
+                                    </span>
+                                    <span className="ra-tag">
+                                        WhatsApp (Open-WA): {lead.notifications.whatsapp?.sent ? 'Sent' : 'Not configured'}
+                                    </span>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
